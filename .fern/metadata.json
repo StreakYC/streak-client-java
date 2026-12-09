@@ -1,0 +1,15 @@
+{
+  "cliVersion": "5.240.1",
+  "generatorName": "fernapi/fern-java-sdk",
+  "generatorVersion": "4.39.0",
+  "generatorConfig": {
+    "publish-to": "central",
+    "package-prefix": "com.streak.api",
+    "client-class-name": "StreakClient",
+    "base-exception-class-name": "StreakException",
+    "base-api-exception-class-name": "StreakApiException"
+  },
+  "invokedBy": "manual",
+  "requestedVersion": "0.1.0",
+  "sdkVersion": "0.1.0"
+}
