@@ -71,9 +71,9 @@ public final class ClientOptions {
         this.headers.putAll(headers);
         this.headers.putAll(new HashMap<String, String>() {
             {
-                put("User-Agent", "io.github.streakyc.streak-java/0.1.0");
+                put("User-Agent", "com.streak.streak-java/0.1.0");
                 put("X-Fern-Language", "JAVA");
-                put("X-Fern-SDK-Name", "io.github.streakyc:streak-java");
+                put("X-Fern-SDK-Name", "com.streak:streak-java");
                 put("X-Fern-SDK-Version", "0.1.0");
             }
         });

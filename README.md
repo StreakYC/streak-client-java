@@ -1,7 +1,7 @@
 # Streak Java Library
 
 [![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=Streak492862%2FJava)
-[![Maven Central](https://img.shields.io/maven-central/v/io.github.streakyc/streak-java)](https://central.sonatype.com/artifact/io.github.streakyc/streak-java)
+[![Maven Central](https://img.shields.io/maven-central/v/com.streak/streak-java)](https://central.sonatype.com/artifact/com.streak/streak-java)
 
 The Streak Java library provides convenient access to the Streak APIs from Java.
 
@@ -29,7 +29,7 @@ Add the dependency in your `build.gradle` file:
 
 ```groovy
 dependencies {
-  implementation 'io.github.streakyc:streak-java:0.1.0'
+  implementation 'com.streak:streak-java:0.1.0'
 }
 ```
 
@@ -39,7 +39,7 @@ Add the dependency in your `pom.xml` file:
 
 ```xml
 <dependency>
-  <groupId>io.github.streakyc</groupId>
+  <groupId>com.streak</groupId>
   <artifactId>streak-java</artifactId>
   <version>0.1.0</version>
 </dependency>

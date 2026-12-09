@@ -55,7 +55,7 @@ java {
 }
 
 
-group = 'io.github.streakyc'
+group = 'com.streak'
 
 version = '0.1.0'
 
@@ -86,14 +86,14 @@ test {
 publishing {
     publications {
         maven(MavenPublication) {
-            groupId = 'io.github.streakyc'
+            groupId = 'com.streak'
             artifactId = 'streak-java'
             version = '0.1.0'
             from components.java
             pom {
                 name = 'Streak'
                 description = 'Streak API client for Java and Kotlin'
-                url = 'https://streak.readme.io/'
+                url = 'https://developer.streak.com/'
                 licenses {
                     license {
                         name = 'MIT'
