@@ -31,6 +31,10 @@ public final class TeamUpdateBody {
 
     private final Optional<Boolean> sharingRestrictedToTeam;
 
+    private final Optional<Boolean> apiKeyCreationRestrictedToOwners;
+
+    private final Optional<Boolean> mcpAccessRestrictedToOwners;
+
     private final Optional<Boolean> automaticallyApproveJoinRequests;
 
     private final Optional<Boolean> automaticallySendInvoiceEmails;
@@ -50,6 +54,8 @@ public final class TeamUpdateBody {
     private TeamUpdateBody(
             Optional<String> name,
             Optional<Boolean> sharingRestrictedToTeam,
+            Optional<Boolean> apiKeyCreationRestrictedToOwners,
+            Optional<Boolean> mcpAccessRestrictedToOwners,
             Optional<Boolean> automaticallyApproveJoinRequests,
             Optional<Boolean> automaticallySendInvoiceEmails,
             Optional<List<String>> emailsToSendInvoiceTo,
@@ -60,6 +66,8 @@ public final class TeamUpdateBody {
             Map<String, Object> additionalProperties) {
         this.name = name;
         this.sharingRestrictedToTeam = sharingRestrictedToTeam;
+        this.apiKeyCreationRestrictedToOwners = apiKeyCreationRestrictedToOwners;
+        this.mcpAccessRestrictedToOwners = mcpAccessRestrictedToOwners;
         this.automaticallyApproveJoinRequests = automaticallyApproveJoinRequests;
         this.automaticallySendInvoiceEmails = automaticallySendInvoiceEmails;
         this.emailsToSendInvoiceTo = emailsToSendInvoiceTo;
@@ -90,6 +98,28 @@ public final class TeamUpdateBody {
             return Optional.empty();
         }
         return sharingRestrictedToTeam;
+    }
+
+    /**
+     * @return Whether only team owners can create API keys.
+     */
+    @JsonIgnore
+    public Optional<Boolean> getApiKeyCreationRestrictedToOwners() {
+        if (apiKeyCreationRestrictedToOwners == null) {
+            return Optional.empty();
+        }
+        return apiKeyCreationRestrictedToOwners;
+    }
+
+    /**
+     * @return Whether only team owners can connect to Streak through MCP.
+     */
+    @JsonIgnore
+    public Optional<Boolean> getMcpAccessRestrictedToOwners() {
+        if (mcpAccessRestrictedToOwners == null) {
+            return Optional.empty();
+        }
+        return mcpAccessRestrictedToOwners;
     }
 
     /**
@@ -182,6 +212,18 @@ public final class TeamUpdateBody {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("apiKeyCreationRestrictedToOwners")
+    private Optional<Boolean> _getApiKeyCreationRestrictedToOwners() {
+        return apiKeyCreationRestrictedToOwners;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("mcpAccessRestrictedToOwners")
+    private Optional<Boolean> _getMcpAccessRestrictedToOwners() {
+        return mcpAccessRestrictedToOwners;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("automaticallyApproveJoinRequests")
     private Optional<Boolean> _getAutomaticallyApproveJoinRequests() {
         return automaticallyApproveJoinRequests;
@@ -237,6 +279,8 @@ public final class TeamUpdateBody {
     private boolean equalTo(TeamUpdateBody other) {
         return name.equals(other.name)
                 && sharingRestrictedToTeam.equals(other.sharingRestrictedToTeam)
+                && apiKeyCreationRestrictedToOwners.equals(other.apiKeyCreationRestrictedToOwners)
+                && mcpAccessRestrictedToOwners.equals(other.mcpAccessRestrictedToOwners)
                 && automaticallyApproveJoinRequests.equals(other.automaticallyApproveJoinRequests)
                 && automaticallySendInvoiceEmails.equals(other.automaticallySendInvoiceEmails)
                 && emailsToSendInvoiceTo.equals(other.emailsToSendInvoiceTo)
@@ -251,6 +295,8 @@ public final class TeamUpdateBody {
         return Objects.hash(
                 this.name,
                 this.sharingRestrictedToTeam,
+                this.apiKeyCreationRestrictedToOwners,
+                this.mcpAccessRestrictedToOwners,
                 this.automaticallyApproveJoinRequests,
                 this.automaticallySendInvoiceEmails,
                 this.emailsToSendInvoiceTo,
@@ -275,6 +321,10 @@ public final class TeamUpdateBody {
 
         private Optional<Boolean> sharingRestrictedToTeam = Optional.empty();
 
+        private Optional<Boolean> apiKeyCreationRestrictedToOwners = Optional.empty();
+
+        private Optional<Boolean> mcpAccessRestrictedToOwners = Optional.empty();
+
         private Optional<Boolean> automaticallyApproveJoinRequests = Optional.empty();
 
         private Optional<Boolean> automaticallySendInvoiceEmails = Optional.empty();
@@ -297,6 +347,8 @@ public final class TeamUpdateBody {
         public Builder from(TeamUpdateBody other) {
             name(other.getName());
             sharingRestrictedToTeam(other.getSharingRestrictedToTeam());
+            apiKeyCreationRestrictedToOwners(other.getApiKeyCreationRestrictedToOwners());
+            mcpAccessRestrictedToOwners(other.getMcpAccessRestrictedToOwners());
             automaticallyApproveJoinRequests(other.getAutomaticallyApproveJoinRequests());
             automaticallySendInvoiceEmails(other.getAutomaticallySendInvoiceEmails());
             emailsToSendInvoiceTo(other.getEmailsToSendInvoiceTo());
@@ -353,6 +405,56 @@ public final class TeamUpdateBody {
                 this.sharingRestrictedToTeam = Optional.empty();
             } else {
                 this.sharingRestrictedToTeam = Optional.of(sharingRestrictedToTeam.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Whether only team owners can create API keys.</p>
+         */
+        @JsonSetter(value = "apiKeyCreationRestrictedToOwners", nulls = Nulls.SKIP)
+        public Builder apiKeyCreationRestrictedToOwners(Optional<Boolean> apiKeyCreationRestrictedToOwners) {
+            this.apiKeyCreationRestrictedToOwners = apiKeyCreationRestrictedToOwners;
+            return this;
+        }
+
+        public Builder apiKeyCreationRestrictedToOwners(Boolean apiKeyCreationRestrictedToOwners) {
+            this.apiKeyCreationRestrictedToOwners = Optional.ofNullable(apiKeyCreationRestrictedToOwners);
+            return this;
+        }
+
+        public Builder apiKeyCreationRestrictedToOwners(Nullable<Boolean> apiKeyCreationRestrictedToOwners) {
+            if (apiKeyCreationRestrictedToOwners.isNull()) {
+                this.apiKeyCreationRestrictedToOwners = null;
+            } else if (apiKeyCreationRestrictedToOwners.isEmpty()) {
+                this.apiKeyCreationRestrictedToOwners = Optional.empty();
+            } else {
+                this.apiKeyCreationRestrictedToOwners = Optional.of(apiKeyCreationRestrictedToOwners.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Whether only team owners can connect to Streak through MCP.</p>
+         */
+        @JsonSetter(value = "mcpAccessRestrictedToOwners", nulls = Nulls.SKIP)
+        public Builder mcpAccessRestrictedToOwners(Optional<Boolean> mcpAccessRestrictedToOwners) {
+            this.mcpAccessRestrictedToOwners = mcpAccessRestrictedToOwners;
+            return this;
+        }
+
+        public Builder mcpAccessRestrictedToOwners(Boolean mcpAccessRestrictedToOwners) {
+            this.mcpAccessRestrictedToOwners = Optional.ofNullable(mcpAccessRestrictedToOwners);
+            return this;
+        }
+
+        public Builder mcpAccessRestrictedToOwners(Nullable<Boolean> mcpAccessRestrictedToOwners) {
+            if (mcpAccessRestrictedToOwners.isNull()) {
+                this.mcpAccessRestrictedToOwners = null;
+            } else if (mcpAccessRestrictedToOwners.isEmpty()) {
+                this.mcpAccessRestrictedToOwners = Optional.empty();
+            } else {
+                this.mcpAccessRestrictedToOwners = Optional.of(mcpAccessRestrictedToOwners.get());
             }
             return this;
         }
@@ -539,6 +641,8 @@ public final class TeamUpdateBody {
             return new TeamUpdateBody(
                     name,
                     sharingRestrictedToTeam,
+                    apiKeyCreationRestrictedToOwners,
+                    mcpAccessRestrictedToOwners,
                     automaticallyApproveJoinRequests,
                     automaticallySendInvoiceEmails,
                     emailsToSendInvoiceTo,
@@ -553,6 +657,8 @@ public final class TeamUpdateBody {
         private void putAdditionalPropertyFromJson(String key, Object value) {
             if (key.equalsIgnoreCase("name")
                     || key.equalsIgnoreCase("sharingRestrictedToTeam")
+                    || key.equalsIgnoreCase("apiKeyCreationRestrictedToOwners")
+                    || key.equalsIgnoreCase("mcpAccessRestrictedToOwners")
                     || key.equalsIgnoreCase("automaticallyApproveJoinRequests")
                     || key.equalsIgnoreCase("automaticallySendInvoiceEmails")
                     || key.equalsIgnoreCase("emailsToSendInvoiceTo")

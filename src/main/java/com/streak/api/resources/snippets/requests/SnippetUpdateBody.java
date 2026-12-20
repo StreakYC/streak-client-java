@@ -66,7 +66,7 @@ public final class SnippetUpdateBody {
     }
 
     /**
-     * @return New email body; an empty string clears the body.
+     * @return Entire replacement body in the existing snippetType format. An empty string clears it.
      */
     @JsonIgnore
     public Optional<String> getSnippetText() {
@@ -88,7 +88,7 @@ public final class SnippetUpdateBody {
     }
 
     /**
-     * @return New insertion shortcut; an empty string removes the shortcut.
+     * @return New Gmail shortcut. Cannot start with + or @. An empty string removes it.
      */
     @JsonIgnore
     public Optional<String> getSnippetKeyShortcut() {
@@ -250,7 +250,7 @@ public final class SnippetUpdateBody {
         }
 
         /**
-         * <p>New email body; an empty string clears the body.</p>
+         * <p>Entire replacement body in the existing snippetType format. An empty string clears it.</p>
          */
         @JsonSetter(value = "snippetText", nulls = Nulls.SKIP)
         public Builder snippetText(Optional<String> snippetText) {
@@ -300,7 +300,7 @@ public final class SnippetUpdateBody {
         }
 
         /**
-         * <p>New insertion shortcut; an empty string removes the shortcut.</p>
+         * <p>New Gmail shortcut. Cannot start with + or @. An empty string removes it.</p>
          */
         @JsonSetter(value = "snippetKeyShortcut", nulls = Nulls.SKIP)
         public Builder snippetKeyShortcut(Optional<String> snippetKeyShortcut) {

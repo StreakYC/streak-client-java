@@ -34,6 +34,8 @@ public final class Snippet {
 
     private final Optional<String> subject;
 
+    private final Optional<SnippetTemplate> template;
+
     private final Optional<String> snippetKeyShortcut;
 
     private final Optional<String> userKey;
@@ -54,6 +56,7 @@ public final class Snippet {
             Optional<String> snippetText,
             SnippetType snippetType,
             Optional<String> subject,
+            Optional<SnippetTemplate> template,
             Optional<String> snippetKeyShortcut,
             Optional<String> userKey,
             Optional<String> pipelineKey,
@@ -66,6 +69,7 @@ public final class Snippet {
         this.snippetText = snippetText;
         this.snippetType = snippetType;
         this.subject = subject;
+        this.template = template;
         this.snippetKeyShortcut = snippetKeyShortcut;
         this.userKey = userKey;
         this.pipelineKey = pipelineKey;
@@ -95,7 +99,7 @@ public final class Snippet {
     }
 
     /**
-     * @return Email body, interpreted according to snippetType.
+     * @return Original email body in the format specified by snippetType. Start here when editing a snippet to preserve its markup, whitespace and variable syntax. Send the edited body back as snippetText in the same format.
      */
     @JsonIgnore
     public Optional<String> getSnippetText() {
@@ -114,7 +118,7 @@ public final class Snippet {
     }
 
     /**
-     * @return Optional email subject.
+     * @return Original email subject, if set.
      */
     @JsonIgnore
     public Optional<String> getSubject() {
@@ -122,6 +126,17 @@ public final class Snippet {
             return Optional.empty();
         }
         return subject;
+    }
+
+    /**
+     * @return Use this read-only view to preview the email, draft a message or find the variables to fill for each recipient. It provides both HTML and plain text regardless of snippetType. List requests can omit it with includeTemplate=false.
+     */
+    @JsonIgnore
+    public Optional<SnippetTemplate> getTemplate() {
+        if (template == null) {
+            return Optional.empty();
+        }
+        return template;
     }
 
     /**
@@ -206,6 +221,12 @@ public final class Snippet {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
+    @JsonProperty("template")
+    private Optional<SnippetTemplate> _getTemplate() {
+        return template;
+    }
+
+    @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
     @JsonProperty("snippetKeyShortcut")
     private Optional<String> _getSnippetKeyShortcut() {
         return snippetKeyShortcut;
@@ -252,6 +273,7 @@ public final class Snippet {
                 && snippetText.equals(other.snippetText)
                 && snippetType.equals(other.snippetType)
                 && subject.equals(other.subject)
+                && template.equals(other.template)
                 && snippetKeyShortcut.equals(other.snippetKeyShortcut)
                 && userKey.equals(other.userKey)
                 && pipelineKey.equals(other.pipelineKey)
@@ -268,6 +290,7 @@ public final class Snippet {
                 this.snippetText,
                 this.snippetType,
                 this.subject,
+                this.template,
                 this.snippetKeyShortcut,
                 this.userKey,
                 this.pipelineKey,
@@ -325,7 +348,7 @@ public final class Snippet {
         _FinalStage snippetName(Nullable<String> snippetName);
 
         /**
-         * <p>Email body, interpreted according to snippetType.</p>
+         * <p>Original email body in the format specified by snippetType. Start here when editing a snippet to preserve its markup, whitespace and variable syntax. Send the edited body back as snippetText in the same format.</p>
          */
         _FinalStage snippetText(Optional<String> snippetText);
 
@@ -334,13 +357,22 @@ public final class Snippet {
         _FinalStage snippetText(Nullable<String> snippetText);
 
         /**
-         * <p>Optional email subject.</p>
+         * <p>Original email subject, if set.</p>
          */
         _FinalStage subject(Optional<String> subject);
 
         _FinalStage subject(String subject);
 
         _FinalStage subject(Nullable<String> subject);
+
+        /**
+         * <p>Use this read-only view to preview the email, draft a message or find the variables to fill for each recipient. It provides both HTML and plain text regardless of snippetType. List requests can omit it with includeTemplate=false.</p>
+         */
+        _FinalStage template(Optional<SnippetTemplate> template);
+
+        _FinalStage template(SnippetTemplate template);
+
+        _FinalStage template(Nullable<SnippetTemplate> template);
 
         /**
          * <p>Shortcut typed to insert the snippet.</p>
@@ -406,6 +438,8 @@ public final class Snippet {
 
         private Optional<String> snippetKeyShortcut = Optional.empty();
 
+        private Optional<SnippetTemplate> template = Optional.empty();
+
         private Optional<String> subject = Optional.empty();
 
         private Optional<String> snippetText = Optional.empty();
@@ -423,6 +457,7 @@ public final class Snippet {
             snippetText(other.getSnippetText());
             snippetType(other.getSnippetType());
             subject(other.getSubject());
+            template(other.getTemplate());
             snippetKeyShortcut(other.getSnippetKeyShortcut());
             userKey(other.getUserKey());
             pipelineKey(other.getPipelineKey());
@@ -646,7 +681,43 @@ public final class Snippet {
         }
 
         /**
-         * <p>Optional email subject.</p>
+         * <p>Use this read-only view to preview the email, draft a message or find the variables to fill for each recipient. It provides both HTML and plain text regardless of snippetType. List requests can omit it with includeTemplate=false.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage template(Nullable<SnippetTemplate> template) {
+            if (template.isNull()) {
+                this.template = null;
+            } else if (template.isEmpty()) {
+                this.template = Optional.empty();
+            } else {
+                this.template = Optional.of(template.get());
+            }
+            return this;
+        }
+
+        /**
+         * <p>Use this read-only view to preview the email, draft a message or find the variables to fill for each recipient. It provides both HTML and plain text regardless of snippetType. List requests can omit it with includeTemplate=false.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        public _FinalStage template(SnippetTemplate template) {
+            this.template = Optional.ofNullable(template);
+            return this;
+        }
+
+        /**
+         * <p>Use this read-only view to preview the email, draft a message or find the variables to fill for each recipient. It provides both HTML and plain text regardless of snippetType. List requests can omit it with includeTemplate=false.</p>
+         */
+        @java.lang.Override
+        @JsonSetter(value = "template", nulls = Nulls.SKIP)
+        public _FinalStage template(Optional<SnippetTemplate> template) {
+            this.template = template;
+            return this;
+        }
+
+        /**
+         * <p>Original email subject, if set.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -662,7 +733,7 @@ public final class Snippet {
         }
 
         /**
-         * <p>Optional email subject.</p>
+         * <p>Original email subject, if set.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -672,7 +743,7 @@ public final class Snippet {
         }
 
         /**
-         * <p>Optional email subject.</p>
+         * <p>Original email subject, if set.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "subject", nulls = Nulls.SKIP)
@@ -682,7 +753,7 @@ public final class Snippet {
         }
 
         /**
-         * <p>Email body, interpreted according to snippetType.</p>
+         * <p>Original email body in the format specified by snippetType. Start here when editing a snippet to preserve its markup, whitespace and variable syntax. Send the edited body back as snippetText in the same format.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -698,7 +769,7 @@ public final class Snippet {
         }
 
         /**
-         * <p>Email body, interpreted according to snippetType.</p>
+         * <p>Original email body in the format specified by snippetType. Start here when editing a snippet to preserve its markup, whitespace and variable syntax. Send the edited body back as snippetText in the same format.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -708,7 +779,7 @@ public final class Snippet {
         }
 
         /**
-         * <p>Email body, interpreted according to snippetType.</p>
+         * <p>Original email body in the format specified by snippetType. Start here when editing a snippet to preserve its markup, whitespace and variable syntax. Send the edited body back as snippetText in the same format.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "snippetText", nulls = Nulls.SKIP)
@@ -761,6 +832,7 @@ public final class Snippet {
                     snippetText,
                     snippetType,
                     subject,
+                    template,
                     snippetKeyShortcut,
                     userKey,
                     pipelineKey,
@@ -777,6 +849,7 @@ public final class Snippet {
                     || key.equalsIgnoreCase("snippetText")
                     || key.equalsIgnoreCase("snippetType")
                     || key.equalsIgnoreCase("subject")
+                    || key.equalsIgnoreCase("template")
                     || key.equalsIgnoreCase("snippetKeyShortcut")
                     || key.equalsIgnoreCase("userKey")
                     || key.equalsIgnoreCase("pipelineKey")

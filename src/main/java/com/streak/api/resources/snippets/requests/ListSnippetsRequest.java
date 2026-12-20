@@ -23,6 +23,8 @@ import java.util.Optional;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = ListSnippetsRequest.Builder.class)
 public final class ListSnippetsRequest {
+    private final Optional<Boolean> includeTemplate;
+
     private final Optional<String> query;
 
     private final Optional<Integer> limit;
@@ -32,10 +34,12 @@ public final class ListSnippetsRequest {
     private final Map<String, Object> additionalProperties;
 
     private ListSnippetsRequest(
+            Optional<Boolean> includeTemplate,
             Optional<String> query,
             Optional<Integer> limit,
             Optional<Integer> page,
             Map<String, Object> additionalProperties) {
+        this.includeTemplate = includeTemplate;
         this.query = query;
         this.limit = limit;
         this.page = page;
@@ -43,7 +47,15 @@ public final class ListSnippetsRequest {
     }
 
     /**
-     * @return Text to find in snippet names or shortcuts.
+     * @return Include the template for each snippet by default. Set to false for a smaller response that still includes the original subject and snippetText.
+     */
+    @JsonProperty("includeTemplate")
+    public Optional<Boolean> getIncludeTemplate() {
+        return includeTemplate;
+    }
+
+    /**
+     * @return Case-insensitive text to find in names, shortcuts, subjects or visible email text. Omit to list snippets newest first.
      */
     @JsonIgnore
     public Optional<String> getQuery() {
@@ -87,12 +99,15 @@ public final class ListSnippetsRequest {
     }
 
     private boolean equalTo(ListSnippetsRequest other) {
-        return query.equals(other.query) && limit.equals(other.limit) && page.equals(other.page);
+        return includeTemplate.equals(other.includeTemplate)
+                && query.equals(other.query)
+                && limit.equals(other.limit)
+                && page.equals(other.page);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.query, this.limit, this.page);
+        return Objects.hash(this.includeTemplate, this.query, this.limit, this.page);
     }
 
     @java.lang.Override
@@ -106,6 +121,8 @@ public final class ListSnippetsRequest {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder {
+        private Optional<Boolean> includeTemplate = Optional.empty();
+
         private Optional<String> query = Optional.empty();
 
         private Optional<Integer> limit = Optional.empty();
@@ -117,6 +134,7 @@ public final class ListSnippetsRequest {
         private Builder() {}
 
         public Builder from(ListSnippetsRequest other) {
+            includeTemplate(other.getIncludeTemplate());
             query(other.getQuery());
             limit(other.getLimit());
             page(other.getPage());
@@ -124,7 +142,21 @@ public final class ListSnippetsRequest {
         }
 
         /**
-         * <p>Text to find in snippet names or shortcuts.</p>
+         * <p>Include the template for each snippet by default. Set to false for a smaller response that still includes the original subject and snippetText.</p>
+         */
+        @JsonSetter(value = "includeTemplate", nulls = Nulls.SKIP)
+        public Builder includeTemplate(Optional<Boolean> includeTemplate) {
+            this.includeTemplate = includeTemplate;
+            return this;
+        }
+
+        public Builder includeTemplate(Boolean includeTemplate) {
+            this.includeTemplate = Optional.ofNullable(includeTemplate);
+            return this;
+        }
+
+        /**
+         * <p>Case-insensitive text to find in names, shortcuts, subjects or visible email text. Omit to list snippets newest first.</p>
          */
         @JsonSetter(value = "query", nulls = Nulls.SKIP)
         public Builder query(Optional<String> query) {
@@ -177,12 +209,15 @@ public final class ListSnippetsRequest {
         }
 
         public ListSnippetsRequest build() {
-            return new ListSnippetsRequest(query, limit, page, additionalProperties);
+            return new ListSnippetsRequest(includeTemplate, query, limit, page, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("query") || key.equalsIgnoreCase("limit") || key.equalsIgnoreCase("page")) {
+            if (key.equalsIgnoreCase("includeTemplate")
+                    || key.equalsIgnoreCase("query")
+                    || key.equalsIgnoreCase("limit")
+                    || key.equalsIgnoreCase("page")) {
                 return;
             }
             this.additionalProperties.put(key, value);

@@ -20,6 +20,8 @@ import java.util.Optional;
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(builder = ListPipelineSnippetsRequest.Builder.class)
 public final class ListPipelineSnippetsRequest {
+    private final Optional<Boolean> includeTemplate;
+
     private final Optional<Integer> limit;
 
     private final Optional<Integer> page;
@@ -27,10 +29,22 @@ public final class ListPipelineSnippetsRequest {
     private final Map<String, Object> additionalProperties;
 
     private ListPipelineSnippetsRequest(
-            Optional<Integer> limit, Optional<Integer> page, Map<String, Object> additionalProperties) {
+            Optional<Boolean> includeTemplate,
+            Optional<Integer> limit,
+            Optional<Integer> page,
+            Map<String, Object> additionalProperties) {
+        this.includeTemplate = includeTemplate;
         this.limit = limit;
         this.page = page;
         this.additionalProperties = additionalProperties;
+    }
+
+    /**
+     * @return Include the template for each snippet by default. Set to false for a smaller response that still includes the original subject and snippetText.
+     */
+    @JsonProperty("includeTemplate")
+    public Optional<Boolean> getIncludeTemplate() {
+        return includeTemplate;
     }
 
     /**
@@ -61,12 +75,12 @@ public final class ListPipelineSnippetsRequest {
     }
 
     private boolean equalTo(ListPipelineSnippetsRequest other) {
-        return limit.equals(other.limit) && page.equals(other.page);
+        return includeTemplate.equals(other.includeTemplate) && limit.equals(other.limit) && page.equals(other.page);
     }
 
     @java.lang.Override
     public int hashCode() {
-        return Objects.hash(this.limit, this.page);
+        return Objects.hash(this.includeTemplate, this.limit, this.page);
     }
 
     @java.lang.Override
@@ -80,6 +94,8 @@ public final class ListPipelineSnippetsRequest {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public static final class Builder {
+        private Optional<Boolean> includeTemplate = Optional.empty();
+
         private Optional<Integer> limit = Optional.empty();
 
         private Optional<Integer> page = Optional.empty();
@@ -89,8 +105,23 @@ public final class ListPipelineSnippetsRequest {
         private Builder() {}
 
         public Builder from(ListPipelineSnippetsRequest other) {
+            includeTemplate(other.getIncludeTemplate());
             limit(other.getLimit());
             page(other.getPage());
+            return this;
+        }
+
+        /**
+         * <p>Include the template for each snippet by default. Set to false for a smaller response that still includes the original subject and snippetText.</p>
+         */
+        @JsonSetter(value = "includeTemplate", nulls = Nulls.SKIP)
+        public Builder includeTemplate(Optional<Boolean> includeTemplate) {
+            this.includeTemplate = includeTemplate;
+            return this;
+        }
+
+        public Builder includeTemplate(Boolean includeTemplate) {
+            this.includeTemplate = Optional.ofNullable(includeTemplate);
             return this;
         }
 
@@ -123,12 +154,14 @@ public final class ListPipelineSnippetsRequest {
         }
 
         public ListPipelineSnippetsRequest build() {
-            return new ListPipelineSnippetsRequest(limit, page, additionalProperties);
+            return new ListPipelineSnippetsRequest(includeTemplate, limit, page, additionalProperties);
         }
 
         @JsonAnySetter
         private void putAdditionalPropertyFromJson(String key, Object value) {
-            if (key.equalsIgnoreCase("limit") || key.equalsIgnoreCase("page")) {
+            if (key.equalsIgnoreCase("includeTemplate")
+                    || key.equalsIgnoreCase("limit")
+                    || key.equalsIgnoreCase("page")) {
                 return;
             }
             this.additionalProperties.put(key, value);

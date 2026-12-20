@@ -41,7 +41,7 @@ public class RawSnippetsClient {
     }
 
     /**
-     * Lists snippets shared with a pipeline, newest first. Omit limit to return all results.
+     * Lists the reusable email templates shared with one pipeline, newest first. Use this to find a team's standard replies, such as a sales follow-up or a candidate invitation. Personal snippets and templates from other pipelines are excluded. Results include the original email body. Use limit to keep responses small. Start at page 0 and increment page with the same limit while hasNextPage is true. Omitting limit returns every match.
      */
     public StreakClientHttpResponse<SnippetListResponseWithPaging> listPipelineSnippets(String pipelineKey) {
         return listPipelineSnippets(
@@ -49,7 +49,7 @@ public class RawSnippetsClient {
     }
 
     /**
-     * Lists snippets shared with a pipeline, newest first. Omit limit to return all results.
+     * Lists the reusable email templates shared with one pipeline, newest first. Use this to find a team's standard replies, such as a sales follow-up or a candidate invitation. Personal snippets and templates from other pipelines are excluded. Results include the original email body. Use limit to keep responses small. Start at page 0 and increment page with the same limit while hasNextPage is true. Omitting limit returns every match.
      */
     public StreakClientHttpResponse<SnippetListResponseWithPaging> listPipelineSnippets(
             String pipelineKey, RequestOptions requestOptions) {
@@ -58,7 +58,7 @@ public class RawSnippetsClient {
     }
 
     /**
-     * Lists snippets shared with a pipeline, newest first. Omit limit to return all results.
+     * Lists the reusable email templates shared with one pipeline, newest first. Use this to find a team's standard replies, such as a sales follow-up or a candidate invitation. Personal snippets and templates from other pipelines are excluded. Results include the original email body. Use limit to keep responses small. Start at page 0 and increment page with the same limit while hasNextPage is true. Omitting limit returns every match.
      */
     public StreakClientHttpResponse<SnippetListResponseWithPaging> listPipelineSnippets(
             String pipelineKey, ListPipelineSnippetsRequest request) {
@@ -66,7 +66,7 @@ public class RawSnippetsClient {
     }
 
     /**
-     * Lists snippets shared with a pipeline, newest first. Omit limit to return all results.
+     * Lists the reusable email templates shared with one pipeline, newest first. Use this to find a team's standard replies, such as a sales follow-up or a candidate invitation. Personal snippets and templates from other pipelines are excluded. Results include the original email body. Use limit to keep responses small. Start at page 0 and increment page with the same limit while hasNextPage is true. Omitting limit returns every match.
      */
     public StreakClientHttpResponse<SnippetListResponseWithPaging> listPipelineSnippets(
             String pipelineKey, ListPipelineSnippetsRequest request, RequestOptions requestOptions) {
@@ -75,6 +75,10 @@ public class RawSnippetsClient {
                 .addPathSegments("v2/pipelines")
                 .addPathSegment(PathSegments.validate(pipelineKey))
                 .addPathSegments("snippets");
+        if (request.getIncludeTemplate().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "includeTemplate", request.getIncludeTemplate().get(), false);
+        }
         if (request.getLimit().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "limit", request.getLimit().get(), false);
@@ -126,34 +130,38 @@ public class RawSnippetsClient {
     }
 
     /**
-     * Lists accessible personal and shared snippets, newest first. Query searches names and shortcuts ignoring case. Omit limit to return all results.
+     * Finds reusable Gmail templates in the user's personal snippets and pipelines they can access. Search by name, shortcut or a phrase from the email. Name and shortcut matches come first, then subject matches, then body matches. Use the returned key to read, edit or delete a snippet. Use limit to keep responses small. Start at page 0 and increment page with the same limit while hasNextPage is true. Omitting limit returns every match.
      */
     public StreakClientHttpResponse<SnippetListResponseWithPaging> listSnippets() {
         return listSnippets(ListSnippetsRequest.builder().build());
     }
 
     /**
-     * Lists accessible personal and shared snippets, newest first. Query searches names and shortcuts ignoring case. Omit limit to return all results.
+     * Finds reusable Gmail templates in the user's personal snippets and pipelines they can access. Search by name, shortcut or a phrase from the email. Name and shortcut matches come first, then subject matches, then body matches. Use the returned key to read, edit or delete a snippet. Use limit to keep responses small. Start at page 0 and increment page with the same limit while hasNextPage is true. Omitting limit returns every match.
      */
     public StreakClientHttpResponse<SnippetListResponseWithPaging> listSnippets(RequestOptions requestOptions) {
         return listSnippets(ListSnippetsRequest.builder().build(), requestOptions);
     }
 
     /**
-     * Lists accessible personal and shared snippets, newest first. Query searches names and shortcuts ignoring case. Omit limit to return all results.
+     * Finds reusable Gmail templates in the user's personal snippets and pipelines they can access. Search by name, shortcut or a phrase from the email. Name and shortcut matches come first, then subject matches, then body matches. Use the returned key to read, edit or delete a snippet. Use limit to keep responses small. Start at page 0 and increment page with the same limit while hasNextPage is true. Omitting limit returns every match.
      */
     public StreakClientHttpResponse<SnippetListResponseWithPaging> listSnippets(ListSnippetsRequest request) {
         return listSnippets(request, null);
     }
 
     /**
-     * Lists accessible personal and shared snippets, newest first. Query searches names and shortcuts ignoring case. Omit limit to return all results.
+     * Finds reusable Gmail templates in the user's personal snippets and pipelines they can access. Search by name, shortcut or a phrase from the email. Name and shortcut matches come first, then subject matches, then body matches. Use the returned key to read, edit or delete a snippet. Use limit to keep responses small. Start at page 0 and increment page with the same limit while hasNextPage is true. Omitting limit returns every match.
      */
     public StreakClientHttpResponse<SnippetListResponseWithPaging> listSnippets(
             ListSnippetsRequest request, RequestOptions requestOptions) {
         HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
                 .newBuilder()
                 .addPathSegments("v2/snippets");
+        if (request.getIncludeTemplate().isPresent()) {
+            QueryStringMapper.addQueryParameter(
+                    httpUrl, "includeTemplate", request.getIncludeTemplate().get(), false);
+        }
         if (request.getQuery().isPresent()) {
             QueryStringMapper.addQueryParameter(
                     httpUrl, "query", request.getQuery().get(), false);
@@ -209,14 +217,14 @@ public class RawSnippetsClient {
     }
 
     /**
-     * Creates a personal snippet, or shares it with the specified pipeline.
+     * Saves a reusable email template for Gmail, such as a follow-up or introduction. Give it a name so the user can find it, and optionally a shortcut to insert it while composing. The subject and body can contain variables for personalization. Omit pipelineKey for a personal snippet or supply it to share with that pipeline. Each call creates a separate template and sends no email.
      */
     public StreakClientHttpResponse<Snippet> createSnippet(SnippetCreateBody request) {
         return createSnippet(request, null);
     }
 
     /**
-     * Creates a personal snippet, or shares it with the specified pipeline.
+     * Saves a reusable email template for Gmail, such as a follow-up or introduction. Give it a name so the user can find it, and optionally a shortcut to insert it while composing. The subject and body can contain variables for personalization. Omit pipelineKey for a personal snippet or supply it to share with that pipeline. Each call creates a separate template and sends no email.
      */
     public StreakClientHttpResponse<Snippet> createSnippet(SnippetCreateBody request, RequestOptions requestOptions) {
         HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
@@ -274,28 +282,28 @@ public class RawSnippetsClient {
     }
 
     /**
-     * Returns a personal or shared snippet the user can access.
+     * Reads a saved Gmail template. Use template.bodyText to read the message, template.bodyHtml for a formatted draft and snippetText to edit the saved body in its original format. Check template.variables for placeholders to fill when drafting. For example, in 'Hi {{contact_givenName|there}}', use the contact's first name if known or 'there' otherwise. Reading a snippet leaves the placeholders intact and sends no email.
      */
     public StreakClientHttpResponse<Snippet> getSnippet(String snippetKey) {
         return getSnippet(snippetKey, GetSnippetRequest.builder().build());
     }
 
     /**
-     * Returns a personal or shared snippet the user can access.
+     * Reads a saved Gmail template. Use template.bodyText to read the message, template.bodyHtml for a formatted draft and snippetText to edit the saved body in its original format. Check template.variables for placeholders to fill when drafting. For example, in 'Hi {{contact_givenName|there}}', use the contact's first name if known or 'there' otherwise. Reading a snippet leaves the placeholders intact and sends no email.
      */
     public StreakClientHttpResponse<Snippet> getSnippet(String snippetKey, RequestOptions requestOptions) {
         return getSnippet(snippetKey, GetSnippetRequest.builder().build(), requestOptions);
     }
 
     /**
-     * Returns a personal or shared snippet the user can access.
+     * Reads a saved Gmail template. Use template.bodyText to read the message, template.bodyHtml for a formatted draft and snippetText to edit the saved body in its original format. Check template.variables for placeholders to fill when drafting. For example, in 'Hi {{contact_givenName|there}}', use the contact's first name if known or 'there' otherwise. Reading a snippet leaves the placeholders intact and sends no email.
      */
     public StreakClientHttpResponse<Snippet> getSnippet(String snippetKey, GetSnippetRequest request) {
         return getSnippet(snippetKey, request, null);
     }
 
     /**
-     * Returns a personal or shared snippet the user can access.
+     * Reads a saved Gmail template. Use template.bodyText to read the message, template.bodyHtml for a formatted draft and snippetText to edit the saved body in its original format. Check template.variables for placeholders to fill when drafting. For example, in 'Hi {{contact_givenName|there}}', use the contact's first name if known or 'there' otherwise. Reading a snippet leaves the placeholders intact and sends no email.
      */
     public StreakClientHttpResponse<Snippet> getSnippet(
             String snippetKey, GetSnippetRequest request, RequestOptions requestOptions) {
@@ -345,28 +353,28 @@ public class RawSnippetsClient {
     }
 
     /**
-     * Updates the supplied fields, leaving omitted or null fields unchanged. The body format stays unchanged. Changing sharing can change the snippet key; use the key in the response.
+     * Edits a saved Gmail template for future use. Changes to a shared snippet affect everyone using it in the pipeline. Omitted or null fields keep their values. To edit the body, read the snippet first and replace snippetText in its existing format. To share it, set partOfPipeline to true and supply pipelineKey. To make it personal, set partOfPipeline to false and omit pipelineKey. Changing sharing can change the snippet key. Use the key in the response for subsequent calls.
      */
     public StreakClientHttpResponse<Snippet> updateSnippet(String snippetKey) {
         return updateSnippet(snippetKey, SnippetUpdateBody.builder().build());
     }
 
     /**
-     * Updates the supplied fields, leaving omitted or null fields unchanged. The body format stays unchanged. Changing sharing can change the snippet key; use the key in the response.
+     * Edits a saved Gmail template for future use. Changes to a shared snippet affect everyone using it in the pipeline. Omitted or null fields keep their values. To edit the body, read the snippet first and replace snippetText in its existing format. To share it, set partOfPipeline to true and supply pipelineKey. To make it personal, set partOfPipeline to false and omit pipelineKey. Changing sharing can change the snippet key. Use the key in the response for subsequent calls.
      */
     public StreakClientHttpResponse<Snippet> updateSnippet(String snippetKey, RequestOptions requestOptions) {
         return updateSnippet(snippetKey, SnippetUpdateBody.builder().build(), requestOptions);
     }
 
     /**
-     * Updates the supplied fields, leaving omitted or null fields unchanged. The body format stays unchanged. Changing sharing can change the snippet key; use the key in the response.
+     * Edits a saved Gmail template for future use. Changes to a shared snippet affect everyone using it in the pipeline. Omitted or null fields keep their values. To edit the body, read the snippet first and replace snippetText in its existing format. To share it, set partOfPipeline to true and supply pipelineKey. To make it personal, set partOfPipeline to false and omit pipelineKey. Changing sharing can change the snippet key. Use the key in the response for subsequent calls.
      */
     public StreakClientHttpResponse<Snippet> updateSnippet(String snippetKey, SnippetUpdateBody request) {
         return updateSnippet(snippetKey, request, null);
     }
 
     /**
-     * Updates the supplied fields, leaving omitted or null fields unchanged. The body format stays unchanged. Changing sharing can change the snippet key; use the key in the response.
+     * Edits a saved Gmail template for future use. Changes to a shared snippet affect everyone using it in the pipeline. Omitted or null fields keep their values. To edit the body, read the snippet first and replace snippetText in its existing format. To share it, set partOfPipeline to true and supply pipelineKey. To make it personal, set partOfPipeline to false and omit pipelineKey. Changing sharing can change the snippet key. Use the key in the response for subsequent calls.
      */
     public StreakClientHttpResponse<Snippet> updateSnippet(
             String snippetKey, SnippetUpdateBody request, RequestOptions requestOptions) {
@@ -426,28 +434,28 @@ public class RawSnippetsClient {
     }
 
     /**
-     * Deletes a snippet the user has permission to update.
+     * Deletes a saved email template the user can edit. Deleting a shared snippet removes it for everyone who uses it in that pipeline. To keep the template for personal use, change its sharing instead. Deleting a snippet leaves previously sent emails intact.
      */
     public StreakClientHttpResponse<OperationResponse> deleteSnippet(String snippetKey) {
         return deleteSnippet(snippetKey, DeleteSnippetRequest.builder().build());
     }
 
     /**
-     * Deletes a snippet the user has permission to update.
+     * Deletes a saved email template the user can edit. Deleting a shared snippet removes it for everyone who uses it in that pipeline. To keep the template for personal use, change its sharing instead. Deleting a snippet leaves previously sent emails intact.
      */
     public StreakClientHttpResponse<OperationResponse> deleteSnippet(String snippetKey, RequestOptions requestOptions) {
         return deleteSnippet(snippetKey, DeleteSnippetRequest.builder().build(), requestOptions);
     }
 
     /**
-     * Deletes a snippet the user has permission to update.
+     * Deletes a saved email template the user can edit. Deleting a shared snippet removes it for everyone who uses it in that pipeline. To keep the template for personal use, change its sharing instead. Deleting a snippet leaves previously sent emails intact.
      */
     public StreakClientHttpResponse<OperationResponse> deleteSnippet(String snippetKey, DeleteSnippetRequest request) {
         return deleteSnippet(snippetKey, request, null);
     }
 
     /**
-     * Deletes a snippet the user has permission to update.
+     * Deletes a saved email template the user can edit. Deleting a shared snippet removes it for everyone who uses it in that pipeline. To keep the template for personal use, change its sharing instead. Deleting a snippet leaves previously sent emails intact.
      */
     public StreakClientHttpResponse<OperationResponse> deleteSnippet(
             String snippetKey, DeleteSnippetRequest request, RequestOptions requestOptions) {

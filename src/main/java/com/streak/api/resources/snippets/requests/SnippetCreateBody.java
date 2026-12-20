@@ -64,7 +64,7 @@ public final class SnippetCreateBody {
     }
 
     /**
-     * @return Email body, in the format selected by snippetType.
+     * @return Template body. Use {{contact_givenName|there}} to greet a recipient by first name, falling back to 'there'.
      */
     @JsonIgnore
     public Optional<String> getSnippetText() {
@@ -75,7 +75,7 @@ public final class SnippetCreateBody {
     }
 
     /**
-     * @return Format of the email body; omitted or null uses HTML.
+     * @return Use TEXT for plain text or HTML for markup. Defaults to HTML.
      */
     @JsonIgnore
     public Optional<String> getSnippetType() {
@@ -97,7 +97,7 @@ public final class SnippetCreateBody {
     }
 
     /**
-     * @return Optional insertion shortcut.
+     * @return Shortcut to type in Gmail to insert this template. Cannot start with + or @.
      */
     @JsonIgnore
     public Optional<String> getSnippetKeyShortcut() {
@@ -205,7 +205,7 @@ public final class SnippetCreateBody {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
-         * <p>Email body, in the format selected by snippetType.</p>
+         * <p>Template body. Use {{contact_givenName|there}} to greet a recipient by first name, falling back to 'there'.</p>
          */
         _FinalStage snippetText(Optional<String> snippetText);
 
@@ -214,7 +214,7 @@ public final class SnippetCreateBody {
         _FinalStage snippetText(Nullable<String> snippetText);
 
         /**
-         * <p>Format of the email body; omitted or null uses HTML.</p>
+         * <p>Use TEXT for plain text or HTML for markup. Defaults to HTML.</p>
          */
         _FinalStage snippetType(Optional<String> snippetType);
 
@@ -232,7 +232,7 @@ public final class SnippetCreateBody {
         _FinalStage subject(Nullable<String> subject);
 
         /**
-         * <p>Optional insertion shortcut.</p>
+         * <p>Shortcut to type in Gmail to insert this template. Cannot start with + or @.</p>
          */
         _FinalStage snippetKeyShortcut(Optional<String> snippetKeyShortcut);
 
@@ -327,7 +327,7 @@ public final class SnippetCreateBody {
         }
 
         /**
-         * <p>Optional insertion shortcut.</p>
+         * <p>Shortcut to type in Gmail to insert this template. Cannot start with + or @.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -343,7 +343,7 @@ public final class SnippetCreateBody {
         }
 
         /**
-         * <p>Optional insertion shortcut.</p>
+         * <p>Shortcut to type in Gmail to insert this template. Cannot start with + or @.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -353,7 +353,7 @@ public final class SnippetCreateBody {
         }
 
         /**
-         * <p>Optional insertion shortcut.</p>
+         * <p>Shortcut to type in Gmail to insert this template. Cannot start with + or @.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "snippetKeyShortcut", nulls = Nulls.SKIP)
@@ -399,7 +399,7 @@ public final class SnippetCreateBody {
         }
 
         /**
-         * <p>Format of the email body; omitted or null uses HTML.</p>
+         * <p>Use TEXT for plain text or HTML for markup. Defaults to HTML.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -415,7 +415,7 @@ public final class SnippetCreateBody {
         }
 
         /**
-         * <p>Format of the email body; omitted or null uses HTML.</p>
+         * <p>Use TEXT for plain text or HTML for markup. Defaults to HTML.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -425,7 +425,7 @@ public final class SnippetCreateBody {
         }
 
         /**
-         * <p>Format of the email body; omitted or null uses HTML.</p>
+         * <p>Use TEXT for plain text or HTML for markup. Defaults to HTML.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "snippetType", nulls = Nulls.SKIP)
@@ -435,7 +435,7 @@ public final class SnippetCreateBody {
         }
 
         /**
-         * <p>Email body, in the format selected by snippetType.</p>
+         * <p>Template body. Use {{contact_givenName|there}} to greet a recipient by first name, falling back to 'there'.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -451,7 +451,7 @@ public final class SnippetCreateBody {
         }
 
         /**
-         * <p>Email body, in the format selected by snippetType.</p>
+         * <p>Template body. Use {{contact_givenName|there}} to greet a recipient by first name, falling back to 'there'.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -461,7 +461,7 @@ public final class SnippetCreateBody {
         }
 
         /**
-         * <p>Email body, in the format selected by snippetType.</p>
+         * <p>Template body. Use {{contact_givenName|there}} to greet a recipient by first name, falling back to 'there'.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "snippetText", nulls = Nulls.SKIP)

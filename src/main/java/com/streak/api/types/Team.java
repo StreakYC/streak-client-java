@@ -39,6 +39,10 @@ public final class Team {
 
     private final boolean sharingRestrictedToTeam;
 
+    private final boolean apiKeyCreationRestrictedToOwners;
+
+    private final boolean mcpAccessRestrictedToOwners;
+
     private final boolean automaticallyApproveJoinRequests;
 
     private final boolean automaticallySendInvoiceEmails;
@@ -64,6 +68,8 @@ public final class Team {
             List<TeamMember> members,
             String name,
             boolean sharingRestrictedToTeam,
+            boolean apiKeyCreationRestrictedToOwners,
+            boolean mcpAccessRestrictedToOwners,
             boolean automaticallyApproveJoinRequests,
             boolean automaticallySendInvoiceEmails,
             List<String> emailsToSendInvoiceTo,
@@ -79,6 +85,8 @@ public final class Team {
         this.members = members;
         this.name = name;
         this.sharingRestrictedToTeam = sharingRestrictedToTeam;
+        this.apiKeyCreationRestrictedToOwners = apiKeyCreationRestrictedToOwners;
+        this.mcpAccessRestrictedToOwners = mcpAccessRestrictedToOwners;
         this.automaticallyApproveJoinRequests = automaticallyApproveJoinRequests;
         this.automaticallySendInvoiceEmails = automaticallySendInvoiceEmails;
         this.emailsToSendInvoiceTo = emailsToSendInvoiceTo;
@@ -136,6 +144,22 @@ public final class Team {
     @JsonProperty("sharingRestrictedToTeam")
     public boolean getSharingRestrictedToTeam() {
         return sharingRestrictedToTeam;
+    }
+
+    /**
+     * @return Whether only team owners can create API keys.
+     */
+    @JsonProperty("apiKeyCreationRestrictedToOwners")
+    public boolean getApiKeyCreationRestrictedToOwners() {
+        return apiKeyCreationRestrictedToOwners;
+    }
+
+    /**
+     * @return Whether only team owners can connect to Streak through MCP.
+     */
+    @JsonProperty("mcpAccessRestrictedToOwners")
+    public boolean getMcpAccessRestrictedToOwners() {
+        return mcpAccessRestrictedToOwners;
     }
 
     /**
@@ -229,6 +253,8 @@ public final class Team {
                 && members.equals(other.members)
                 && name.equals(other.name)
                 && sharingRestrictedToTeam == other.sharingRestrictedToTeam
+                && apiKeyCreationRestrictedToOwners == other.apiKeyCreationRestrictedToOwners
+                && mcpAccessRestrictedToOwners == other.mcpAccessRestrictedToOwners
                 && automaticallyApproveJoinRequests == other.automaticallyApproveJoinRequests
                 && automaticallySendInvoiceEmails == other.automaticallySendInvoiceEmails
                 && emailsToSendInvoiceTo.equals(other.emailsToSendInvoiceTo)
@@ -248,6 +274,8 @@ public final class Team {
                 this.members,
                 this.name,
                 this.sharingRestrictedToTeam,
+                this.apiKeyCreationRestrictedToOwners,
+                this.mcpAccessRestrictedToOwners,
                 this.automaticallyApproveJoinRequests,
                 this.automaticallySendInvoiceEmails,
                 this.emailsToSendInvoiceTo,
@@ -301,7 +329,21 @@ public final class Team {
         /**
          * <p>Whether sharing outside the team is restricted.</p>
          */
-        AutomaticallyApproveJoinRequestsStage sharingRestrictedToTeam(boolean sharingRestrictedToTeam);
+        ApiKeyCreationRestrictedToOwnersStage sharingRestrictedToTeam(boolean sharingRestrictedToTeam);
+    }
+
+    public interface ApiKeyCreationRestrictedToOwnersStage {
+        /**
+         * <p>Whether only team owners can create API keys.</p>
+         */
+        McpAccessRestrictedToOwnersStage apiKeyCreationRestrictedToOwners(boolean apiKeyCreationRestrictedToOwners);
+    }
+
+    public interface McpAccessRestrictedToOwnersStage {
+        /**
+         * <p>Whether only team owners can connect to Streak through MCP.</p>
+         */
+        AutomaticallyApproveJoinRequestsStage mcpAccessRestrictedToOwners(boolean mcpAccessRestrictedToOwners);
     }
 
     public interface AutomaticallyApproveJoinRequestsStage {
@@ -390,6 +432,8 @@ public final class Team {
                     CreatorStage,
                     NameStage,
                     SharingRestrictedToTeamStage,
+                    ApiKeyCreationRestrictedToOwnersStage,
+                    McpAccessRestrictedToOwnersStage,
                     AutomaticallyApproveJoinRequestsStage,
                     AutomaticallySendInvoiceEmailsStage,
                     LastSavedTimestampStage,
@@ -405,6 +449,10 @@ public final class Team {
         private String name;
 
         private boolean sharingRestrictedToTeam;
+
+        private boolean apiKeyCreationRestrictedToOwners;
+
+        private boolean mcpAccessRestrictedToOwners;
 
         private boolean automaticallyApproveJoinRequests;
 
@@ -436,6 +484,8 @@ public final class Team {
             members(other.getMembers());
             name(other.getName());
             sharingRestrictedToTeam(other.getSharingRestrictedToTeam());
+            apiKeyCreationRestrictedToOwners(other.getApiKeyCreationRestrictedToOwners());
+            mcpAccessRestrictedToOwners(other.getMcpAccessRestrictedToOwners());
             automaticallyApproveJoinRequests(other.getAutomaticallyApproveJoinRequests());
             automaticallySendInvoiceEmails(other.getAutomaticallySendInvoiceEmails());
             emailsToSendInvoiceTo(other.getEmailsToSendInvoiceTo());
@@ -497,8 +547,31 @@ public final class Team {
          */
         @java.lang.Override
         @JsonSetter("sharingRestrictedToTeam")
-        public AutomaticallyApproveJoinRequestsStage sharingRestrictedToTeam(boolean sharingRestrictedToTeam) {
+        public ApiKeyCreationRestrictedToOwnersStage sharingRestrictedToTeam(boolean sharingRestrictedToTeam) {
             this.sharingRestrictedToTeam = sharingRestrictedToTeam;
+            return this;
+        }
+
+        /**
+         * <p>Whether only team owners can create API keys.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("apiKeyCreationRestrictedToOwners")
+        public McpAccessRestrictedToOwnersStage apiKeyCreationRestrictedToOwners(
+                boolean apiKeyCreationRestrictedToOwners) {
+            this.apiKeyCreationRestrictedToOwners = apiKeyCreationRestrictedToOwners;
+            return this;
+        }
+
+        /**
+         * <p>Whether only team owners can connect to Streak through MCP.</p>
+         * @return Reference to {@code this} so that method calls can be chained together.
+         */
+        @java.lang.Override
+        @JsonSetter("mcpAccessRestrictedToOwners")
+        public AutomaticallyApproveJoinRequestsStage mcpAccessRestrictedToOwners(boolean mcpAccessRestrictedToOwners) {
+            this.mcpAccessRestrictedToOwners = mcpAccessRestrictedToOwners;
             return this;
         }
 
@@ -710,6 +783,8 @@ public final class Team {
                     members,
                     name,
                     sharingRestrictedToTeam,
+                    apiKeyCreationRestrictedToOwners,
+                    mcpAccessRestrictedToOwners,
                     automaticallyApproveJoinRequests,
                     automaticallySendInvoiceEmails,
                     emailsToSendInvoiceTo,
@@ -729,6 +804,8 @@ public final class Team {
                     || key.equalsIgnoreCase("members")
                     || key.equalsIgnoreCase("name")
                     || key.equalsIgnoreCase("sharingRestrictedToTeam")
+                    || key.equalsIgnoreCase("apiKeyCreationRestrictedToOwners")
+                    || key.equalsIgnoreCase("mcpAccessRestrictedToOwners")
                     || key.equalsIgnoreCase("automaticallyApproveJoinRequests")
                     || key.equalsIgnoreCase("automaticallySendInvoiceEmails")
                     || key.equalsIgnoreCase("emailsToSendInvoiceTo")

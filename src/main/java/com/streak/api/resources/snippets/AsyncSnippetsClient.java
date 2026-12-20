@@ -35,7 +35,7 @@ public class AsyncSnippetsClient {
     }
 
     /**
-     * Lists snippets shared with a pipeline, newest first. Omit limit to return all results.
+     * Lists the reusable email templates shared with one pipeline, newest first. Use this to find a team's standard replies, such as a sales follow-up or a candidate invitation. Personal snippets and templates from other pipelines are excluded. Results include the original email body. Use limit to keep responses small. Start at page 0 and increment page with the same limit while hasNextPage is true. Omitting limit returns every match.
      */
     public CompletableFuture<SnippetListResponseWithPaging> listPipelineSnippets(String pipelineKey) {
         CompletableFuture<StreakClientHttpResponse<SnippetListResponseWithPaging>> rawFuture =
@@ -50,7 +50,7 @@ public class AsyncSnippetsClient {
     }
 
     /**
-     * Lists snippets shared with a pipeline, newest first. Omit limit to return all results.
+     * Lists the reusable email templates shared with one pipeline, newest first. Use this to find a team's standard replies, such as a sales follow-up or a candidate invitation. Personal snippets and templates from other pipelines are excluded. Results include the original email body. Use limit to keep responses small. Start at page 0 and increment page with the same limit while hasNextPage is true. Omitting limit returns every match.
      */
     public CompletableFuture<SnippetListResponseWithPaging> listPipelineSnippets(
             String pipelineKey, RequestOptions requestOptions) {
@@ -66,7 +66,7 @@ public class AsyncSnippetsClient {
     }
 
     /**
-     * Lists snippets shared with a pipeline, newest first. Omit limit to return all results.
+     * Lists the reusable email templates shared with one pipeline, newest first. Use this to find a team's standard replies, such as a sales follow-up or a candidate invitation. Personal snippets and templates from other pipelines are excluded. Results include the original email body. Use limit to keep responses small. Start at page 0 and increment page with the same limit while hasNextPage is true. Omitting limit returns every match.
      */
     public CompletableFuture<SnippetListResponseWithPaging> listPipelineSnippets(
             String pipelineKey, ListPipelineSnippetsRequest request) {
@@ -82,7 +82,7 @@ public class AsyncSnippetsClient {
     }
 
     /**
-     * Lists snippets shared with a pipeline, newest first. Omit limit to return all results.
+     * Lists the reusable email templates shared with one pipeline, newest first. Use this to find a team's standard replies, such as a sales follow-up or a candidate invitation. Personal snippets and templates from other pipelines are excluded. Results include the original email body. Use limit to keep responses small. Start at page 0 and increment page with the same limit while hasNextPage is true. Omitting limit returns every match.
      */
     public CompletableFuture<SnippetListResponseWithPaging> listPipelineSnippets(
             String pipelineKey, ListPipelineSnippetsRequest request, RequestOptions requestOptions) {
@@ -98,7 +98,7 @@ public class AsyncSnippetsClient {
     }
 
     /**
-     * Lists accessible personal and shared snippets, newest first. Query searches names and shortcuts ignoring case. Omit limit to return all results.
+     * Finds reusable Gmail templates in the user's personal snippets and pipelines they can access. Search by name, shortcut or a phrase from the email. Name and shortcut matches come first, then subject matches, then body matches. Use the returned key to read, edit or delete a snippet. Use limit to keep responses small. Start at page 0 and increment page with the same limit while hasNextPage is true. Omitting limit returns every match.
      */
     public CompletableFuture<SnippetListResponseWithPaging> listSnippets() {
         CompletableFuture<StreakClientHttpResponse<SnippetListResponseWithPaging>> rawFuture =
@@ -113,7 +113,7 @@ public class AsyncSnippetsClient {
     }
 
     /**
-     * Lists accessible personal and shared snippets, newest first. Query searches names and shortcuts ignoring case. Omit limit to return all results.
+     * Finds reusable Gmail templates in the user's personal snippets and pipelines they can access. Search by name, shortcut or a phrase from the email. Name and shortcut matches come first, then subject matches, then body matches. Use the returned key to read, edit or delete a snippet. Use limit to keep responses small. Start at page 0 and increment page with the same limit while hasNextPage is true. Omitting limit returns every match.
      */
     public CompletableFuture<SnippetListResponseWithPaging> listSnippets(RequestOptions requestOptions) {
         CompletableFuture<StreakClientHttpResponse<SnippetListResponseWithPaging>> rawFuture =
@@ -128,7 +128,7 @@ public class AsyncSnippetsClient {
     }
 
     /**
-     * Lists accessible personal and shared snippets, newest first. Query searches names and shortcuts ignoring case. Omit limit to return all results.
+     * Finds reusable Gmail templates in the user's personal snippets and pipelines they can access. Search by name, shortcut or a phrase from the email. Name and shortcut matches come first, then subject matches, then body matches. Use the returned key to read, edit or delete a snippet. Use limit to keep responses small. Start at page 0 and increment page with the same limit while hasNextPage is true. Omitting limit returns every match.
      */
     public CompletableFuture<SnippetListResponseWithPaging> listSnippets(ListSnippetsRequest request) {
         CompletableFuture<StreakClientHttpResponse<SnippetListResponseWithPaging>> rawFuture =
@@ -143,7 +143,7 @@ public class AsyncSnippetsClient {
     }
 
     /**
-     * Lists accessible personal and shared snippets, newest first. Query searches names and shortcuts ignoring case. Omit limit to return all results.
+     * Finds reusable Gmail templates in the user's personal snippets and pipelines they can access. Search by name, shortcut or a phrase from the email. Name and shortcut matches come first, then subject matches, then body matches. Use the returned key to read, edit or delete a snippet. Use limit to keep responses small. Start at page 0 and increment page with the same limit while hasNextPage is true. Omitting limit returns every match.
      */
     public CompletableFuture<SnippetListResponseWithPaging> listSnippets(
             ListSnippetsRequest request, RequestOptions requestOptions) {
@@ -159,7 +159,7 @@ public class AsyncSnippetsClient {
     }
 
     /**
-     * Creates a personal snippet, or shares it with the specified pipeline.
+     * Saves a reusable email template for Gmail, such as a follow-up or introduction. Give it a name so the user can find it, and optionally a shortcut to insert it while composing. The subject and body can contain variables for personalization. Omit pipelineKey for a personal snippet or supply it to share with that pipeline. Each call creates a separate template and sends no email.
      */
     public CompletableFuture<Snippet> createSnippet(SnippetCreateBody request) {
         CompletableFuture<StreakClientHttpResponse<Snippet>> rawFuture = this.rawClient.createSnippet(request);
@@ -173,7 +173,7 @@ public class AsyncSnippetsClient {
     }
 
     /**
-     * Creates a personal snippet, or shares it with the specified pipeline.
+     * Saves a reusable email template for Gmail, such as a follow-up or introduction. Give it a name so the user can find it, and optionally a shortcut to insert it while composing. The subject and body can contain variables for personalization. Omit pipelineKey for a personal snippet or supply it to share with that pipeline. Each call creates a separate template and sends no email.
      */
     public CompletableFuture<Snippet> createSnippet(SnippetCreateBody request, RequestOptions requestOptions) {
         CompletableFuture<StreakClientHttpResponse<Snippet>> rawFuture =
@@ -188,7 +188,7 @@ public class AsyncSnippetsClient {
     }
 
     /**
-     * Returns a personal or shared snippet the user can access.
+     * Reads a saved Gmail template. Use template.bodyText to read the message, template.bodyHtml for a formatted draft and snippetText to edit the saved body in its original format. Check template.variables for placeholders to fill when drafting. For example, in 'Hi {{contact_givenName|there}}', use the contact's first name if known or 'there' otherwise. Reading a snippet leaves the placeholders intact and sends no email.
      */
     public CompletableFuture<Snippet> getSnippet(String snippetKey) {
         CompletableFuture<StreakClientHttpResponse<Snippet>> rawFuture = this.rawClient.getSnippet(snippetKey);
@@ -202,7 +202,7 @@ public class AsyncSnippetsClient {
     }
 
     /**
-     * Returns a personal or shared snippet the user can access.
+     * Reads a saved Gmail template. Use template.bodyText to read the message, template.bodyHtml for a formatted draft and snippetText to edit the saved body in its original format. Check template.variables for placeholders to fill when drafting. For example, in 'Hi {{contact_givenName|there}}', use the contact's first name if known or 'there' otherwise. Reading a snippet leaves the placeholders intact and sends no email.
      */
     public CompletableFuture<Snippet> getSnippet(String snippetKey, RequestOptions requestOptions) {
         CompletableFuture<StreakClientHttpResponse<Snippet>> rawFuture =
@@ -217,7 +217,7 @@ public class AsyncSnippetsClient {
     }
 
     /**
-     * Returns a personal or shared snippet the user can access.
+     * Reads a saved Gmail template. Use template.bodyText to read the message, template.bodyHtml for a formatted draft and snippetText to edit the saved body in its original format. Check template.variables for placeholders to fill when drafting. For example, in 'Hi {{contact_givenName|there}}', use the contact's first name if known or 'there' otherwise. Reading a snippet leaves the placeholders intact and sends no email.
      */
     public CompletableFuture<Snippet> getSnippet(String snippetKey, GetSnippetRequest request) {
         CompletableFuture<StreakClientHttpResponse<Snippet>> rawFuture = this.rawClient.getSnippet(snippetKey, request);
@@ -231,7 +231,7 @@ public class AsyncSnippetsClient {
     }
 
     /**
-     * Returns a personal or shared snippet the user can access.
+     * Reads a saved Gmail template. Use template.bodyText to read the message, template.bodyHtml for a formatted draft and snippetText to edit the saved body in its original format. Check template.variables for placeholders to fill when drafting. For example, in 'Hi {{contact_givenName|there}}', use the contact's first name if known or 'there' otherwise. Reading a snippet leaves the placeholders intact and sends no email.
      */
     public CompletableFuture<Snippet> getSnippet(
             String snippetKey, GetSnippetRequest request, RequestOptions requestOptions) {
@@ -247,7 +247,7 @@ public class AsyncSnippetsClient {
     }
 
     /**
-     * Updates the supplied fields, leaving omitted or null fields unchanged. The body format stays unchanged. Changing sharing can change the snippet key; use the key in the response.
+     * Edits a saved Gmail template for future use. Changes to a shared snippet affect everyone using it in the pipeline. Omitted or null fields keep their values. To edit the body, read the snippet first and replace snippetText in its existing format. To share it, set partOfPipeline to true and supply pipelineKey. To make it personal, set partOfPipeline to false and omit pipelineKey. Changing sharing can change the snippet key. Use the key in the response for subsequent calls.
      */
     public CompletableFuture<Snippet> updateSnippet(String snippetKey) {
         CompletableFuture<StreakClientHttpResponse<Snippet>> rawFuture = this.rawClient.updateSnippet(snippetKey);
@@ -261,7 +261,7 @@ public class AsyncSnippetsClient {
     }
 
     /**
-     * Updates the supplied fields, leaving omitted or null fields unchanged. The body format stays unchanged. Changing sharing can change the snippet key; use the key in the response.
+     * Edits a saved Gmail template for future use. Changes to a shared snippet affect everyone using it in the pipeline. Omitted or null fields keep their values. To edit the body, read the snippet first and replace snippetText in its existing format. To share it, set partOfPipeline to true and supply pipelineKey. To make it personal, set partOfPipeline to false and omit pipelineKey. Changing sharing can change the snippet key. Use the key in the response for subsequent calls.
      */
     public CompletableFuture<Snippet> updateSnippet(String snippetKey, RequestOptions requestOptions) {
         CompletableFuture<StreakClientHttpResponse<Snippet>> rawFuture =
@@ -276,7 +276,7 @@ public class AsyncSnippetsClient {
     }
 
     /**
-     * Updates the supplied fields, leaving omitted or null fields unchanged. The body format stays unchanged. Changing sharing can change the snippet key; use the key in the response.
+     * Edits a saved Gmail template for future use. Changes to a shared snippet affect everyone using it in the pipeline. Omitted or null fields keep their values. To edit the body, read the snippet first and replace snippetText in its existing format. To share it, set partOfPipeline to true and supply pipelineKey. To make it personal, set partOfPipeline to false and omit pipelineKey. Changing sharing can change the snippet key. Use the key in the response for subsequent calls.
      */
     public CompletableFuture<Snippet> updateSnippet(String snippetKey, SnippetUpdateBody request) {
         CompletableFuture<StreakClientHttpResponse<Snippet>> rawFuture =
@@ -291,7 +291,7 @@ public class AsyncSnippetsClient {
     }
 
     /**
-     * Updates the supplied fields, leaving omitted or null fields unchanged. The body format stays unchanged. Changing sharing can change the snippet key; use the key in the response.
+     * Edits a saved Gmail template for future use. Changes to a shared snippet affect everyone using it in the pipeline. Omitted or null fields keep their values. To edit the body, read the snippet first and replace snippetText in its existing format. To share it, set partOfPipeline to true and supply pipelineKey. To make it personal, set partOfPipeline to false and omit pipelineKey. Changing sharing can change the snippet key. Use the key in the response for subsequent calls.
      */
     public CompletableFuture<Snippet> updateSnippet(
             String snippetKey, SnippetUpdateBody request, RequestOptions requestOptions) {
@@ -307,7 +307,7 @@ public class AsyncSnippetsClient {
     }
 
     /**
-     * Deletes a snippet the user has permission to update.
+     * Deletes a saved email template the user can edit. Deleting a shared snippet removes it for everyone who uses it in that pipeline. To keep the template for personal use, change its sharing instead. Deleting a snippet leaves previously sent emails intact.
      */
     public CompletableFuture<OperationResponse> deleteSnippet(String snippetKey) {
         CompletableFuture<StreakClientHttpResponse<OperationResponse>> rawFuture =
@@ -322,7 +322,7 @@ public class AsyncSnippetsClient {
     }
 
     /**
-     * Deletes a snippet the user has permission to update.
+     * Deletes a saved email template the user can edit. Deleting a shared snippet removes it for everyone who uses it in that pipeline. To keep the template for personal use, change its sharing instead. Deleting a snippet leaves previously sent emails intact.
      */
     public CompletableFuture<OperationResponse> deleteSnippet(String snippetKey, RequestOptions requestOptions) {
         CompletableFuture<StreakClientHttpResponse<OperationResponse>> rawFuture =
@@ -337,7 +337,7 @@ public class AsyncSnippetsClient {
     }
 
     /**
-     * Deletes a snippet the user has permission to update.
+     * Deletes a saved email template the user can edit. Deleting a shared snippet removes it for everyone who uses it in that pipeline. To keep the template for personal use, change its sharing instead. Deleting a snippet leaves previously sent emails intact.
      */
     public CompletableFuture<OperationResponse> deleteSnippet(String snippetKey, DeleteSnippetRequest request) {
         CompletableFuture<StreakClientHttpResponse<OperationResponse>> rawFuture =
@@ -352,7 +352,7 @@ public class AsyncSnippetsClient {
     }
 
     /**
-     * Deletes a snippet the user has permission to update.
+     * Deletes a saved email template the user can edit. Deleting a shared snippet removes it for everyone who uses it in that pipeline. To keep the template for personal use, change its sharing instead. Deleting a snippet leaves previously sent emails intact.
      */
     public CompletableFuture<OperationResponse> deleteSnippet(
             String snippetKey, DeleteSnippetRequest request, RequestOptions requestOptions) {
