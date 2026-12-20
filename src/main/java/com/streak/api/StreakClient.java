@@ -14,7 +14,6 @@ import com.streak.api.resources.contacts.ContactsClient;
 import com.streak.api.resources.meetings.MeetingsClient;
 import com.streak.api.resources.organizations.OrganizationsClient;
 import com.streak.api.resources.pipelines.PipelinesClient;
-import com.streak.api.resources.pipelinestages.PipelineStagesClient;
 import com.streak.api.resources.snippets.SnippetsClient;
 import com.streak.api.resources.tasks.TasksClient;
 import com.streak.api.resources.teams.TeamsClient;
@@ -32,8 +31,6 @@ public class StreakClient implements AutoCloseable {
 
     protected final Supplier<BoxesClient> boxesClient;
 
-    protected final Supplier<PipelinesClient> pipelinesClient;
-
     protected final Supplier<UsersClient> usersClient;
 
     protected final Supplier<CommentsClient> commentsClient;
@@ -46,9 +43,9 @@ public class StreakClient implements AutoCloseable {
 
     protected final Supplier<OrganizationsClient> organizationsClient;
 
-    protected final Supplier<SnippetsClient> snippetsClient;
+    protected final Supplier<PipelinesClient> pipelinesClient;
 
-    protected final Supplier<PipelineStagesClient> pipelineStagesClient;
+    protected final Supplier<SnippetsClient> snippetsClient;
 
     protected final Supplier<WebhooksClient> webhooksClient;
 
@@ -59,15 +56,14 @@ public class StreakClient implements AutoCloseable {
         this.rawClient = new RawStreakClient(clientOptions);
         this.apiKeysClient = Suppliers.memoize(() -> new ApiKeysClient(clientOptions));
         this.boxesClient = Suppliers.memoize(() -> new BoxesClient(clientOptions));
-        this.pipelinesClient = Suppliers.memoize(() -> new PipelinesClient(clientOptions));
         this.usersClient = Suppliers.memoize(() -> new UsersClient(clientOptions));
         this.commentsClient = Suppliers.memoize(() -> new CommentsClient(clientOptions));
         this.meetingsClient = Suppliers.memoize(() -> new MeetingsClient(clientOptions));
         this.tasksClient = Suppliers.memoize(() -> new TasksClient(clientOptions));
         this.contactsClient = Suppliers.memoize(() -> new ContactsClient(clientOptions));
         this.organizationsClient = Suppliers.memoize(() -> new OrganizationsClient(clientOptions));
+        this.pipelinesClient = Suppliers.memoize(() -> new PipelinesClient(clientOptions));
         this.snippetsClient = Suppliers.memoize(() -> new SnippetsClient(clientOptions));
-        this.pipelineStagesClient = Suppliers.memoize(() -> new PipelineStagesClient(clientOptions));
         this.webhooksClient = Suppliers.memoize(() -> new WebhooksClient(clientOptions));
         this.teamsClient = Suppliers.memoize(() -> new TeamsClient(clientOptions));
     }
@@ -115,10 +111,6 @@ public class StreakClient implements AutoCloseable {
         return this.boxesClient.get();
     }
 
-    public PipelinesClient pipelines() {
-        return this.pipelinesClient.get();
-    }
-
     public UsersClient users() {
         return this.usersClient.get();
     }
@@ -143,12 +135,12 @@ public class StreakClient implements AutoCloseable {
         return this.organizationsClient.get();
     }
 
-    public SnippetsClient snippets() {
-        return this.snippetsClient.get();
+    public PipelinesClient pipelines() {
+        return this.pipelinesClient.get();
     }
 
-    public PipelineStagesClient pipelineStages() {
-        return this.pipelineStagesClient.get();
+    public SnippetsClient snippets() {
+        return this.snippetsClient.get();
     }
 
     public WebhooksClient webhooks() {

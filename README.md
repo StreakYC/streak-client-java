@@ -29,7 +29,7 @@ Add the dependency in your `build.gradle` file:
 
 ```groovy
 dependencies {
-  implementation 'com.streak:streak-java:0.1.1'
+  implementation 'com.streak:streak-java:0.9.0'
 }
 ```
 
@@ -41,7 +41,7 @@ Add the dependency in your `pom.xml` file:
 <dependency>
   <groupId>com.streak</groupId>
   <artifactId>streak-java</artifactId>
-  <version>0.1.1</version>
+  <version>0.9.0</version>
 </dependency>
 ```
 

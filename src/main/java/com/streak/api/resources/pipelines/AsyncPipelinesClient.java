@@ -6,31 +6,34 @@ package com.streak.api.resources.pipelines;
 import com.streak.api.core.ClientOptions;
 import com.streak.api.core.RequestOptions;
 import com.streak.api.core.StreakClientHttpResponse;
-import com.streak.api.resources.pipelines.requests.CreateFieldRequest;
-import com.streak.api.resources.pipelines.requests.DeleteFieldRequest;
+import com.streak.api.core.Suppliers;
+import com.streak.api.resources.pipelines.fields.AsyncFieldsClient;
 import com.streak.api.resources.pipelines.requests.DeletePipelineRequest;
-import com.streak.api.resources.pipelines.requests.GetFieldRequest;
 import com.streak.api.resources.pipelines.requests.GetPipelineRequest;
-import com.streak.api.resources.pipelines.requests.ListFieldsRequest;
 import com.streak.api.resources.pipelines.requests.ListPipelinesRequest;
 import com.streak.api.resources.pipelines.requests.PipelineCreate;
-import com.streak.api.resources.pipelines.requests.PipelineFieldUpdate;
 import com.streak.api.resources.pipelines.requests.PipelineUpdate;
+import com.streak.api.resources.pipelines.stages.AsyncStagesClient;
 import com.streak.api.types.OperationResponse;
 import com.streak.api.types.Pipeline;
-import com.streak.api.types.PipelineField;
 import com.streak.api.types.PipelineListResponseWithPaging;
-import java.util.List;
 import java.util.concurrent.CompletableFuture;
+import java.util.function.Supplier;
 
 public class AsyncPipelinesClient {
     protected final ClientOptions clientOptions;
 
     private final AsyncRawPipelinesClient rawClient;
 
+    protected final Supplier<AsyncFieldsClient> fieldsClient;
+
+    protected final Supplier<AsyncStagesClient> stagesClient;
+
     public AsyncPipelinesClient(ClientOptions clientOptions) {
         this.clientOptions = clientOptions;
         this.rawClient = new AsyncRawPipelinesClient(clientOptions);
+        this.fieldsClient = Suppliers.memoize(() -> new AsyncFieldsClient(clientOptions));
+        this.stagesClient = Suppliers.memoize(() -> new AsyncStagesClient(clientOptions));
     }
 
     /**
@@ -38,255 +41,6 @@ public class AsyncPipelinesClient {
      */
     public AsyncRawPipelinesClient withRawResponse() {
         return this.rawClient;
-    }
-
-    /**
-     * Returns the fields in a pipeline in their stored order.
-     */
-    public CompletableFuture<List<PipelineField>> listFields(String pipelineKey) {
-        CompletableFuture<StreakClientHttpResponse<List<PipelineField>>> rawFuture =
-                this.rawClient.listFields(pipelineKey);
-        CompletableFuture<List<PipelineField>> future = rawFuture.thenApply(response -> response.body());
-        future.whenComplete((result_, throwable_) -> {
-            if (future.isCancelled()) {
-                rawFuture.cancel(true);
-            }
-        });
-        return future;
-    }
-
-    /**
-     * Returns the fields in a pipeline in their stored order.
-     */
-    public CompletableFuture<List<PipelineField>> listFields(String pipelineKey, RequestOptions requestOptions) {
-        CompletableFuture<StreakClientHttpResponse<List<PipelineField>>> rawFuture =
-                this.rawClient.listFields(pipelineKey, requestOptions);
-        CompletableFuture<List<PipelineField>> future = rawFuture.thenApply(response -> response.body());
-        future.whenComplete((result_, throwable_) -> {
-            if (future.isCancelled()) {
-                rawFuture.cancel(true);
-            }
-        });
-        return future;
-    }
-
-    /**
-     * Returns the fields in a pipeline in their stored order.
-     */
-    public CompletableFuture<List<PipelineField>> listFields(String pipelineKey, ListFieldsRequest request) {
-        CompletableFuture<StreakClientHttpResponse<List<PipelineField>>> rawFuture =
-                this.rawClient.listFields(pipelineKey, request);
-        CompletableFuture<List<PipelineField>> future = rawFuture.thenApply(response -> response.body());
-        future.whenComplete((result_, throwable_) -> {
-            if (future.isCancelled()) {
-                rawFuture.cancel(true);
-            }
-        });
-        return future;
-    }
-
-    /**
-     * Returns the fields in a pipeline in their stored order.
-     */
-    public CompletableFuture<List<PipelineField>> listFields(
-            String pipelineKey, ListFieldsRequest request, RequestOptions requestOptions) {
-        CompletableFuture<StreakClientHttpResponse<List<PipelineField>>> rawFuture =
-                this.rawClient.listFields(pipelineKey, request, requestOptions);
-        CompletableFuture<List<PipelineField>> future = rawFuture.thenApply(response -> response.body());
-        future.whenComplete((result_, throwable_) -> {
-            if (future.isCancelled()) {
-                rawFuture.cancel(true);
-            }
-        });
-        return future;
-    }
-
-    /**
-     * Returns a field by its key within a pipeline.
-     */
-    public CompletableFuture<PipelineField> getField(String pipelineKey, String fieldKey) {
-        CompletableFuture<StreakClientHttpResponse<PipelineField>> rawFuture =
-                this.rawClient.getField(pipelineKey, fieldKey);
-        CompletableFuture<PipelineField> future = rawFuture.thenApply(response -> response.body());
-        future.whenComplete((result_, throwable_) -> {
-            if (future.isCancelled()) {
-                rawFuture.cancel(true);
-            }
-        });
-        return future;
-    }
-
-    /**
-     * Returns a field by its key within a pipeline.
-     */
-    public CompletableFuture<PipelineField> getField(
-            String pipelineKey, String fieldKey, RequestOptions requestOptions) {
-        CompletableFuture<StreakClientHttpResponse<PipelineField>> rawFuture =
-                this.rawClient.getField(pipelineKey, fieldKey, requestOptions);
-        CompletableFuture<PipelineField> future = rawFuture.thenApply(response -> response.body());
-        future.whenComplete((result_, throwable_) -> {
-            if (future.isCancelled()) {
-                rawFuture.cancel(true);
-            }
-        });
-        return future;
-    }
-
-    /**
-     * Returns a field by its key within a pipeline.
-     */
-    public CompletableFuture<PipelineField> getField(String pipelineKey, String fieldKey, GetFieldRequest request) {
-        CompletableFuture<StreakClientHttpResponse<PipelineField>> rawFuture =
-                this.rawClient.getField(pipelineKey, fieldKey, request);
-        CompletableFuture<PipelineField> future = rawFuture.thenApply(response -> response.body());
-        future.whenComplete((result_, throwable_) -> {
-            if (future.isCancelled()) {
-                rawFuture.cancel(true);
-            }
-        });
-        return future;
-    }
-
-    /**
-     * Returns a field by its key within a pipeline.
-     */
-    public CompletableFuture<PipelineField> getField(
-            String pipelineKey, String fieldKey, GetFieldRequest request, RequestOptions requestOptions) {
-        CompletableFuture<StreakClientHttpResponse<PipelineField>> rawFuture =
-                this.rawClient.getField(pipelineKey, fieldKey, request, requestOptions);
-        CompletableFuture<PipelineField> future = rawFuture.thenApply(response -> response.body());
-        future.whenComplete((result_, throwable_) -> {
-            if (future.isCancelled()) {
-                rawFuture.cancel(true);
-            }
-        });
-        return future;
-    }
-
-    /**
-     * Updates a field's name, default value, options, or AI settings.
-     */
-    public CompletableFuture<PipelineField> updateField(String pipelineKey, String fieldKey) {
-        CompletableFuture<StreakClientHttpResponse<PipelineField>> rawFuture =
-                this.rawClient.updateField(pipelineKey, fieldKey);
-        CompletableFuture<PipelineField> future = rawFuture.thenApply(response -> response.body());
-        future.whenComplete((result_, throwable_) -> {
-            if (future.isCancelled()) {
-                rawFuture.cancel(true);
-            }
-        });
-        return future;
-    }
-
-    /**
-     * Updates a field's name, default value, options, or AI settings.
-     */
-    public CompletableFuture<PipelineField> updateField(
-            String pipelineKey, String fieldKey, RequestOptions requestOptions) {
-        CompletableFuture<StreakClientHttpResponse<PipelineField>> rawFuture =
-                this.rawClient.updateField(pipelineKey, fieldKey, requestOptions);
-        CompletableFuture<PipelineField> future = rawFuture.thenApply(response -> response.body());
-        future.whenComplete((result_, throwable_) -> {
-            if (future.isCancelled()) {
-                rawFuture.cancel(true);
-            }
-        });
-        return future;
-    }
-
-    /**
-     * Updates a field's name, default value, options, or AI settings.
-     */
-    public CompletableFuture<PipelineField> updateField(
-            String pipelineKey, String fieldKey, PipelineFieldUpdate request) {
-        CompletableFuture<StreakClientHttpResponse<PipelineField>> rawFuture =
-                this.rawClient.updateField(pipelineKey, fieldKey, request);
-        CompletableFuture<PipelineField> future = rawFuture.thenApply(response -> response.body());
-        future.whenComplete((result_, throwable_) -> {
-            if (future.isCancelled()) {
-                rawFuture.cancel(true);
-            }
-        });
-        return future;
-    }
-
-    /**
-     * Updates a field's name, default value, options, or AI settings.
-     */
-    public CompletableFuture<PipelineField> updateField(
-            String pipelineKey, String fieldKey, PipelineFieldUpdate request, RequestOptions requestOptions) {
-        CompletableFuture<StreakClientHttpResponse<PipelineField>> rawFuture =
-                this.rawClient.updateField(pipelineKey, fieldKey, request, requestOptions);
-        CompletableFuture<PipelineField> future = rawFuture.thenApply(response -> response.body());
-        future.whenComplete((result_, throwable_) -> {
-            if (future.isCancelled()) {
-                rawFuture.cancel(true);
-            }
-        });
-        return future;
-    }
-
-    /**
-     * Deletes a custom field and clears the value from all the pipeline's boxes.
-     */
-    public CompletableFuture<OperationResponse> deleteField(String pipelineKey, String fieldKey) {
-        CompletableFuture<StreakClientHttpResponse<OperationResponse>> rawFuture =
-                this.rawClient.deleteField(pipelineKey, fieldKey);
-        CompletableFuture<OperationResponse> future = rawFuture.thenApply(response -> response.body());
-        future.whenComplete((result_, throwable_) -> {
-            if (future.isCancelled()) {
-                rawFuture.cancel(true);
-            }
-        });
-        return future;
-    }
-
-    /**
-     * Deletes a custom field and clears the value from all the pipeline's boxes.
-     */
-    public CompletableFuture<OperationResponse> deleteField(
-            String pipelineKey, String fieldKey, RequestOptions requestOptions) {
-        CompletableFuture<StreakClientHttpResponse<OperationResponse>> rawFuture =
-                this.rawClient.deleteField(pipelineKey, fieldKey, requestOptions);
-        CompletableFuture<OperationResponse> future = rawFuture.thenApply(response -> response.body());
-        future.whenComplete((result_, throwable_) -> {
-            if (future.isCancelled()) {
-                rawFuture.cancel(true);
-            }
-        });
-        return future;
-    }
-
-    /**
-     * Deletes a custom field and clears the value from all the pipeline's boxes.
-     */
-    public CompletableFuture<OperationResponse> deleteField(
-            String pipelineKey, String fieldKey, DeleteFieldRequest request) {
-        CompletableFuture<StreakClientHttpResponse<OperationResponse>> rawFuture =
-                this.rawClient.deleteField(pipelineKey, fieldKey, request);
-        CompletableFuture<OperationResponse> future = rawFuture.thenApply(response -> response.body());
-        future.whenComplete((result_, throwable_) -> {
-            if (future.isCancelled()) {
-                rawFuture.cancel(true);
-            }
-        });
-        return future;
-    }
-
-    /**
-     * Deletes a custom field and clears the value from all the pipeline's boxes.
-     */
-    public CompletableFuture<OperationResponse> deleteField(
-            String pipelineKey, String fieldKey, DeleteFieldRequest request, RequestOptions requestOptions) {
-        CompletableFuture<StreakClientHttpResponse<OperationResponse>> rawFuture =
-                this.rawClient.deleteField(pipelineKey, fieldKey, request, requestOptions);
-        CompletableFuture<OperationResponse> future = rawFuture.thenApply(response -> response.body());
-        future.whenComplete((result_, throwable_) -> {
-            if (future.isCancelled()) {
-                rawFuture.cancel(true);
-            }
-        });
-        return future;
     }
 
     /**
@@ -560,34 +314,11 @@ public class AsyncPipelinesClient {
         return future;
     }
 
-    /**
-     * Creates a custom field in a pipeline.
-     */
-    public CompletableFuture<PipelineField> createField(String pipelineKey, CreateFieldRequest request) {
-        CompletableFuture<StreakClientHttpResponse<PipelineField>> rawFuture =
-                this.rawClient.createField(pipelineKey, request);
-        CompletableFuture<PipelineField> future = rawFuture.thenApply(response -> response.body());
-        future.whenComplete((result_, throwable_) -> {
-            if (future.isCancelled()) {
-                rawFuture.cancel(true);
-            }
-        });
-        return future;
+    public AsyncFieldsClient fields() {
+        return this.fieldsClient.get();
     }
 
-    /**
-     * Creates a custom field in a pipeline.
-     */
-    public CompletableFuture<PipelineField> createField(
-            String pipelineKey, CreateFieldRequest request, RequestOptions requestOptions) {
-        CompletableFuture<StreakClientHttpResponse<PipelineField>> rawFuture =
-                this.rawClient.createField(pipelineKey, request, requestOptions);
-        CompletableFuture<PipelineField> future = rawFuture.thenApply(response -> response.body());
-        future.whenComplete((result_, throwable_) -> {
-            if (future.isCancelled()) {
-                rawFuture.cancel(true);
-            }
-        });
-        return future;
+    public AsyncStagesClient stages() {
+        return this.stagesClient.get();
     }
 }

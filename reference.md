@@ -1711,850 +1711,6 @@ client.boxes().batchUpdateBoxes(
 </dl>
 </details>
 
-## Pipelines
-<details><summary><code>client.pipelines.listFields(pipelineKey) -> List&amp;lt;PipelineField&amp;gt;</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Returns the fields in a pipeline in their stored order.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.pipelines().listFields(
-    "pipelineKey",
-    ListFieldsRequest
-        .builder()
-        .build()
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**pipelineKey:** `String` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.pipelines.getField(pipelineKey, fieldKey) -> PipelineField</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Returns a field by its key within a pipeline.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.pipelines().getField(
-    "pipelineKey",
-    "fieldKey",
-    GetFieldRequest
-        .builder()
-        .build()
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**pipelineKey:** `String` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**fieldKey:** `String` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.pipelines.updateField(pipelineKey, fieldKey, request) -> PipelineField</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Updates a field's name, default value, options, or AI settings.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.pipelines().updateField(
-    "pipelineKey",
-    "fieldKey",
-    PipelineFieldUpdate
-        .builder()
-        .build()
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**pipelineKey:** `String` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**fieldKey:** `String` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**addOnly:** `Optional<Boolean>` — Append dropdown or tag options while retaining existing options. Defaults to false.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**name:** `Optional<String>` — New field name.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**defaultValue:** `Optional<String>` — New default value or formula.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**dropdownSettings:** `Optional<PipelineFieldDropdownSettingsUpdate>` — Dropdown options to apply.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**tagSettings:** `Optional<PipelineFieldTagSettingsUpdate>` — Tag options to apply.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**aiSettings:** `Optional<PipelineFieldAiSettingsUpdate>` — AI settings to update.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.pipelines.deleteField(pipelineKey, fieldKey) -> OperationResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Deletes a custom field and clears the value from all the pipeline's boxes.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.pipelines().deleteField(
-    "pipelineKey",
-    "fieldKey",
-    DeleteFieldRequest
-        .builder()
-        .build()
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**pipelineKey:** `String` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**fieldKey:** `String` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.pipelines.listPipelines() -> PipelineListResponseWithPaging</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Lists pipelines accessible to the current user.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.pipelines().listPipelines(
-    ListPipelinesRequest
-        .builder()
-        .build()
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**sortBy:** `Optional<String>` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**limit:** `Optional<Integer>` — Number of items to return.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**page:** `Optional<Integer>` — Zero-based page number
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.pipelines.createPipeline(request) -> Pipeline</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Creates a basic pipeline.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.pipelines().createPipeline(
-    PipelineCreate
-        .builder()
-        .name("name")
-        .teamKey("teamKey")
-        .stages(
-            Arrays.asList("stages")
-        )
-        .build()
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**name:** `String` — Pipeline name.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**teamKey:** `String` — Key for the team that will own the pipeline.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**stages:** `List<String>` — Stage names in display order.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**icon:** `Optional<String>` — Pipeline icon name.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**description:** `Optional<String>` — Pipeline description.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**templateType:** `Optional<String>` — Template identifier associated with the pipeline.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**fields:** `Optional<List<PipelineFieldCreate>>` — Fields to create in the pipeline.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**defaultPermissionSetName:** `Optional<String>` — Default permission set for users without an explicit assignment.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**sharingRestrictedToTeam:** `Optional<Boolean>` — Whether sharing is restricted to members of the owning team.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.pipelines.getPipeline(pipelineKey) -> Pipeline</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Returns a pipeline by key.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.pipelines().getPipeline(
-    "pipelineKey",
-    GetPipelineRequest
-        .builder()
-        .build()
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**pipelineKey:** `String` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.pipelines.updatePipeline(pipelineKey, request) -> Pipeline</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Updates the supplied Pipeline fields. Omitted fields remain unchanged.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.pipelines().updatePipeline(
-    "pipelineKey",
-    PipelineUpdate
-        .builder()
-        .build()
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**pipelineKey:** `String` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**teamKey:** `Optional<String>` — New team key. Omit to keep the current team.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**icon:** `Optional<String>` — New icon. Omit to keep the current icon.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**name:** `Optional<String>` — New name. Omit to keep the current name.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**description:** `Optional<String>` — New description. Omit to keep the current description.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**sharingRestrictedToTeam:** `Optional<Boolean>` — New team sharing restriction. Omit to keep the current value.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**stageOrder:** `Optional<List<String>>` — Complete stage order. Omit to keep the current order; an empty list is invalid.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**stageColorTheme:** `Optional<String>` — New stage color theme. Omit to keep the current theme.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**customPermissionSets:** `Optional<Map<String, Optional<PipelinePermissionSetInput>>>` — Replacement custom permission sets. Omit to keep existing sets.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**defaultPermissionSetName:** `Optional<String>` — New default permission set. Omit to keep the current value.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**aclEntries:** `Optional<List<PipelineSharingEntryInput>>` — Replacement sharing entries. Omit to keep existing sharing; an empty list is invalid.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.pipelines.deletePipeline(pipelineKey) -> OperationResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Deletes an empty pipeline.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.pipelines().deletePipeline(
-    "pipelineKey",
-    DeletePipelineRequest
-        .builder()
-        .build()
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**pipelineKey:** `String` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.pipelines.createField(pipelineKey, request) -> PipelineField</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Creates a custom field in a pipeline.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.pipelines().createField(
-    "pipelineKey",
-    CreateFieldRequest
-        .builder()
-        .body(
-            PipelineFieldCreate
-                .builder()
-                .name("name")
-                .type(FieldType.TEXT_INPUT)
-                .build()
-        )
-        .build()
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**pipelineKey:** `String` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `PipelineFieldCreate` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
 ## Users
 <details><summary><code>client.users.getCurrentUser() -> User</code></summary>
 <dl>
@@ -6620,6 +5776,465 @@ client.organizations().updateOrganizationFieldValue(
 </dl>
 </details>
 
+## Pipelines
+<details><summary><code>client.pipelines.listPipelines() -> PipelineListResponseWithPaging</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists pipelines accessible to the current user.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.pipelines().listPipelines(
+    ListPipelinesRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**sortBy:** `Optional<String>` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `Optional<Integer>` — Number of items to return.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**page:** `Optional<Integer>` — Zero-based page number
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pipelines.createPipeline(request) -> Pipeline</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a basic pipeline.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.pipelines().createPipeline(
+    PipelineCreate
+        .builder()
+        .name("name")
+        .teamKey("teamKey")
+        .stages(
+            Arrays.asList("stages")
+        )
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**name:** `String` — Pipeline name.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**teamKey:** `String` — Key for the team that will own the pipeline.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**stages:** `List<String>` — Stage names in display order.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**icon:** `Optional<String>` — Pipeline icon name.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**description:** `Optional<String>` — Pipeline description.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**templateType:** `Optional<String>` — Template identifier associated with the pipeline.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**fields:** `Optional<List<PipelineFieldCreate>>` — Fields to create in the pipeline.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**defaultPermissionSetName:** `Optional<String>` — Default permission set for users without an explicit assignment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sharingRestrictedToTeam:** `Optional<Boolean>` — Whether sharing is restricted to members of the owning team.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pipelines.getPipeline(pipelineKey) -> Pipeline</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns a pipeline by key.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.pipelines().getPipeline(
+    "pipelineKey",
+    GetPipelineRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pipelineKey:** `String` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pipelines.updatePipeline(pipelineKey, request) -> Pipeline</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates the supplied Pipeline fields. Omitted fields remain unchanged.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.pipelines().updatePipeline(
+    "pipelineKey",
+    PipelineUpdate
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pipelineKey:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**teamKey:** `Optional<String>` — New team key. Omit to keep the current team.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**icon:** `Optional<String>` — New icon. Omit to keep the current icon.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `Optional<String>` — New name. Omit to keep the current name.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**description:** `Optional<String>` — New description. Omit to keep the current description.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sharingRestrictedToTeam:** `Optional<Boolean>` — New team sharing restriction. Omit to keep the current value.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**stageOrder:** `Optional<List<String>>` — Complete stage order. Omit to keep the current order; an empty list is invalid.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**stageColorTheme:** `Optional<String>` — New stage color theme. Omit to keep the current theme.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**customPermissionSets:** `Optional<Map<String, Optional<PipelinePermissionSetInput>>>` — Replacement custom permission sets. Omit to keep existing sets.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**defaultPermissionSetName:** `Optional<String>` — New default permission set. Omit to keep the current value.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**aclEntries:** `Optional<List<PipelineSharingEntryInput>>` — Replacement sharing entries. Omit to keep existing sharing; an empty list is invalid.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pipelines.deletePipeline(pipelineKey) -> OperationResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes an empty pipeline.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.pipelines().deletePipeline(
+    "pipelineKey",
+    DeletePipelineRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pipelineKey:** `String` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Snippets
 <details><summary><code>client.snippets.listPipelineSnippets(pipelineKey) -> SnippetListResponseWithPaging</code></summary>
 <dl>
@@ -7099,362 +6714,6 @@ client.snippets().deleteSnippet(
 <dd>
 
 **snippetKey:** `String` — Key of the saved template to delete.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-## Pipeline Stages
-<details><summary><code>client.pipelineStages.listStages(pipelineKey) -> Map&amp;lt;String, PipelineStage&amp;gt;</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Returns the pipeline's stages keyed by stage key.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.pipelineStages().listStages(
-    "pipelineKey",
-    ListStagesRequest
-        .builder()
-        .build()
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**pipelineKey:** `String` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.pipelineStages.createStage(pipelineKey, request) -> PipelineStage</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Creates a stage at the end of the pipeline's stage order.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.pipelineStages().createStage(
-    "pipelineKey",
-    PipelineStageCreate
-        .builder()
-        .name("name")
-        .build()
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**pipelineKey:** `String` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**name:** `String` — Nonempty name of the new stage.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**color:** `Optional<PipelineStageColor>` — Custom stage colors. Omit or set to null to use the pipeline theme.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.pipelineStages.getStage(pipelineKey, stageKey) -> PipelineStage</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Returns a stage in a pipeline.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.pipelineStages().getStage(
-    "pipelineKey",
-    "stageKey",
-    GetStageRequest
-        .builder()
-        .build()
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**pipelineKey:** `String` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**stageKey:** `String` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.pipelineStages.updateStage(pipelineKey, stageKey, request) -> PipelineStage</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Updates the supplied stage name or colors.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.pipelineStages().updateStage(
-    "pipelineKey",
-    "stageKey",
-    PipelineStageUpdate
-        .builder()
-        .build()
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**pipelineKey:** `String` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**stageKey:** `String` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**name:** `Optional<String>` — Nonempty new stage name.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**color:** `Optional<PipelineStageColor>` — Custom stage colors. Set both foregroundColor and backgroundColor to empty strings to reset to the pipeline theme.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.pipelineStages.deleteStage(pipelineKey, stageKey) -> OperationResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Deletes an empty stage. The final stage in a pipeline cannot be deleted.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```java
-client.pipelineStages().deleteStage(
-    "pipelineKey",
-    "stageKey",
-    DeleteStageRequest
-        .builder()
-        .build()
-);
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**pipelineKey:** `String` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**stageKey:** `String` 
     
 </dd>
 </dl>
@@ -8362,6 +7621,748 @@ client.teams().getCurrentUserTeams(
 <dd>
 
 **page:** `Optional<Integer>` — Zero-based page number
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Pipelines Fields
+<details><summary><code>client.pipelines.fields.list(pipelineKey) -> List&amp;lt;PipelineField&amp;gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the fields in a pipeline in their stored order.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.pipelines().fields().list(
+    "pipelineKey",
+    ListFieldsRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pipelineKey:** `String` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pipelines.fields.get(pipelineKey, fieldKey) -> PipelineField</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns a field by its key within a pipeline.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.pipelines().fields().get(
+    "pipelineKey",
+    "fieldKey",
+    GetFieldsRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pipelineKey:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**fieldKey:** `String` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pipelines.fields.update(pipelineKey, fieldKey, request) -> PipelineField</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates a field's name, default value, options, or AI settings.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.pipelines().fields().update(
+    "pipelineKey",
+    "fieldKey",
+    PipelineFieldUpdate
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pipelineKey:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**fieldKey:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**addOnly:** `Optional<Boolean>` — Append dropdown or tag options while retaining existing options. Defaults to false.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `Optional<String>` — New field name.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**defaultValue:** `Optional<String>` — New default value or formula.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**dropdownSettings:** `Optional<PipelineFieldDropdownSettingsUpdate>` — Dropdown options to apply.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**tagSettings:** `Optional<PipelineFieldTagSettingsUpdate>` — Tag options to apply.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**aiSettings:** `Optional<PipelineFieldAiSettingsUpdate>` — AI settings to update.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pipelines.fields.delete(pipelineKey, fieldKey) -> OperationResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes a custom field and clears the value from all the pipeline's boxes.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.pipelines().fields().delete(
+    "pipelineKey",
+    "fieldKey",
+    DeleteFieldsRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pipelineKey:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**fieldKey:** `String` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pipelines.fields.create(pipelineKey, request) -> PipelineField</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a custom field in a pipeline.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.pipelines().fields().create(
+    "pipelineKey",
+    CreateFieldsRequest
+        .builder()
+        .body(
+            PipelineFieldCreate
+                .builder()
+                .name("name")
+                .type(FieldType.TEXT_INPUT)
+                .build()
+        )
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pipelineKey:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `PipelineFieldCreate` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Pipelines Stages
+<details><summary><code>client.pipelines.stages.list(pipelineKey) -> Map&amp;lt;String, PipelineStage&amp;gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the pipeline's stages keyed by stage key.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.pipelines().stages().list(
+    "pipelineKey",
+    ListStagesRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pipelineKey:** `String` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pipelines.stages.create(pipelineKey, request) -> PipelineStage</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a stage at the end of the pipeline's stage order.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.pipelines().stages().create(
+    "pipelineKey",
+    PipelineStageCreate
+        .builder()
+        .name("name")
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pipelineKey:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `String` — Nonempty name of the new stage.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**color:** `Optional<PipelineStageColor>` — Custom stage colors. Omit or set to null to use the pipeline theme.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pipelines.stages.get(pipelineKey, stageKey) -> PipelineStage</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns a stage in a pipeline.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.pipelines().stages().get(
+    "pipelineKey",
+    "stageKey",
+    GetStagesRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pipelineKey:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**stageKey:** `String` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pipelines.stages.update(pipelineKey, stageKey, request) -> PipelineStage</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates the supplied stage name or colors.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.pipelines().stages().update(
+    "pipelineKey",
+    "stageKey",
+    PipelineStageUpdate
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pipelineKey:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**stageKey:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `Optional<String>` — Nonempty new stage name.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**color:** `Optional<PipelineStageColor>` — Custom stage colors. Set both foregroundColor and backgroundColor to empty strings to reset to the pipeline theme.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.pipelines.stages.delete(pipelineKey, stageKey) -> OperationResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes an empty stage. The final stage in a pipeline cannot be deleted.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.pipelines().stages().delete(
+    "pipelineKey",
+    "stageKey",
+    DeleteStagesRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**pipelineKey:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**stageKey:** `String` 
     
 </dd>
 </dl>

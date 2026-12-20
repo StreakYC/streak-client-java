@@ -5,30 +5,33 @@ package com.streak.api.resources.pipelines;
 
 import com.streak.api.core.ClientOptions;
 import com.streak.api.core.RequestOptions;
-import com.streak.api.resources.pipelines.requests.CreateFieldRequest;
-import com.streak.api.resources.pipelines.requests.DeleteFieldRequest;
+import com.streak.api.core.Suppliers;
+import com.streak.api.resources.pipelines.fields.FieldsClient;
 import com.streak.api.resources.pipelines.requests.DeletePipelineRequest;
-import com.streak.api.resources.pipelines.requests.GetFieldRequest;
 import com.streak.api.resources.pipelines.requests.GetPipelineRequest;
-import com.streak.api.resources.pipelines.requests.ListFieldsRequest;
 import com.streak.api.resources.pipelines.requests.ListPipelinesRequest;
 import com.streak.api.resources.pipelines.requests.PipelineCreate;
-import com.streak.api.resources.pipelines.requests.PipelineFieldUpdate;
 import com.streak.api.resources.pipelines.requests.PipelineUpdate;
+import com.streak.api.resources.pipelines.stages.StagesClient;
 import com.streak.api.types.OperationResponse;
 import com.streak.api.types.Pipeline;
-import com.streak.api.types.PipelineField;
 import com.streak.api.types.PipelineListResponseWithPaging;
-import java.util.List;
+import java.util.function.Supplier;
 
 public class PipelinesClient {
     protected final ClientOptions clientOptions;
 
     private final RawPipelinesClient rawClient;
 
+    protected final Supplier<FieldsClient> fieldsClient;
+
+    protected final Supplier<StagesClient> stagesClient;
+
     public PipelinesClient(ClientOptions clientOptions) {
         this.clientOptions = clientOptions;
         this.rawClient = new RawPipelinesClient(clientOptions);
+        this.fieldsClient = Suppliers.memoize(() -> new FieldsClient(clientOptions));
+        this.stagesClient = Suppliers.memoize(() -> new StagesClient(clientOptions));
     }
 
     /**
@@ -36,128 +39,6 @@ public class PipelinesClient {
      */
     public RawPipelinesClient withRawResponse() {
         return this.rawClient;
-    }
-
-    /**
-     * Returns the fields in a pipeline in their stored order.
-     */
-    public List<PipelineField> listFields(String pipelineKey) {
-        return this.rawClient.listFields(pipelineKey).body();
-    }
-
-    /**
-     * Returns the fields in a pipeline in their stored order.
-     */
-    public List<PipelineField> listFields(String pipelineKey, RequestOptions requestOptions) {
-        return this.rawClient.listFields(pipelineKey, requestOptions).body();
-    }
-
-    /**
-     * Returns the fields in a pipeline in their stored order.
-     */
-    public List<PipelineField> listFields(String pipelineKey, ListFieldsRequest request) {
-        return this.rawClient.listFields(pipelineKey, request).body();
-    }
-
-    /**
-     * Returns the fields in a pipeline in their stored order.
-     */
-    public List<PipelineField> listFields(
-            String pipelineKey, ListFieldsRequest request, RequestOptions requestOptions) {
-        return this.rawClient.listFields(pipelineKey, request, requestOptions).body();
-    }
-
-    /**
-     * Returns a field by its key within a pipeline.
-     */
-    public PipelineField getField(String pipelineKey, String fieldKey) {
-        return this.rawClient.getField(pipelineKey, fieldKey).body();
-    }
-
-    /**
-     * Returns a field by its key within a pipeline.
-     */
-    public PipelineField getField(String pipelineKey, String fieldKey, RequestOptions requestOptions) {
-        return this.rawClient.getField(pipelineKey, fieldKey, requestOptions).body();
-    }
-
-    /**
-     * Returns a field by its key within a pipeline.
-     */
-    public PipelineField getField(String pipelineKey, String fieldKey, GetFieldRequest request) {
-        return this.rawClient.getField(pipelineKey, fieldKey, request).body();
-    }
-
-    /**
-     * Returns a field by its key within a pipeline.
-     */
-    public PipelineField getField(
-            String pipelineKey, String fieldKey, GetFieldRequest request, RequestOptions requestOptions) {
-        return this.rawClient
-                .getField(pipelineKey, fieldKey, request, requestOptions)
-                .body();
-    }
-
-    /**
-     * Updates a field's name, default value, options, or AI settings.
-     */
-    public PipelineField updateField(String pipelineKey, String fieldKey) {
-        return this.rawClient.updateField(pipelineKey, fieldKey).body();
-    }
-
-    /**
-     * Updates a field's name, default value, options, or AI settings.
-     */
-    public PipelineField updateField(String pipelineKey, String fieldKey, RequestOptions requestOptions) {
-        return this.rawClient.updateField(pipelineKey, fieldKey, requestOptions).body();
-    }
-
-    /**
-     * Updates a field's name, default value, options, or AI settings.
-     */
-    public PipelineField updateField(String pipelineKey, String fieldKey, PipelineFieldUpdate request) {
-        return this.rawClient.updateField(pipelineKey, fieldKey, request).body();
-    }
-
-    /**
-     * Updates a field's name, default value, options, or AI settings.
-     */
-    public PipelineField updateField(
-            String pipelineKey, String fieldKey, PipelineFieldUpdate request, RequestOptions requestOptions) {
-        return this.rawClient
-                .updateField(pipelineKey, fieldKey, request, requestOptions)
-                .body();
-    }
-
-    /**
-     * Deletes a custom field and clears the value from all the pipeline's boxes.
-     */
-    public OperationResponse deleteField(String pipelineKey, String fieldKey) {
-        return this.rawClient.deleteField(pipelineKey, fieldKey).body();
-    }
-
-    /**
-     * Deletes a custom field and clears the value from all the pipeline's boxes.
-     */
-    public OperationResponse deleteField(String pipelineKey, String fieldKey, RequestOptions requestOptions) {
-        return this.rawClient.deleteField(pipelineKey, fieldKey, requestOptions).body();
-    }
-
-    /**
-     * Deletes a custom field and clears the value from all the pipeline's boxes.
-     */
-    public OperationResponse deleteField(String pipelineKey, String fieldKey, DeleteFieldRequest request) {
-        return this.rawClient.deleteField(pipelineKey, fieldKey, request).body();
-    }
-
-    /**
-     * Deletes a custom field and clears the value from all the pipeline's boxes.
-     */
-    public OperationResponse deleteField(
-            String pipelineKey, String fieldKey, DeleteFieldRequest request, RequestOptions requestOptions) {
-        return this.rawClient
-                .deleteField(pipelineKey, fieldKey, request, requestOptions)
-                .body();
     }
 
     /**
@@ -291,17 +172,11 @@ public class PipelinesClient {
                 .body();
     }
 
-    /**
-     * Creates a custom field in a pipeline.
-     */
-    public PipelineField createField(String pipelineKey, CreateFieldRequest request) {
-        return this.rawClient.createField(pipelineKey, request).body();
+    public FieldsClient fields() {
+        return this.fieldsClient.get();
     }
 
-    /**
-     * Creates a custom field in a pipeline.
-     */
-    public PipelineField createField(String pipelineKey, CreateFieldRequest request, RequestOptions requestOptions) {
-        return this.rawClient.createField(pipelineKey, request, requestOptions).body();
+    public StagesClient stages() {
+        return this.stagesClient.get();
     }
 }
