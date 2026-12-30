@@ -1,7 +1,7 @@
 {
   "cliVersion": "5.254.0",
   "generatorName": "fernapi/fern-java-sdk",
-  "generatorVersion": "4.40.0",
+  "generatorVersion": "4.41.0",
   "generatorConfig": {
     "publish-to": "central",
     "package-prefix": "com.streak.api",
@@ -9,9 +9,8 @@
     "base-exception-class-name": "StreakException",
     "base-api-exception-class-name": "StreakApiException"
   },
-  "originGitCommit": "44c08bbb681924d804174ee35a7972c186771333",
-  "originGitCommitIsDirty": true,
+  "originGitCommit": "7d807a2a5273fc2c2274512e9771f6a995dece00",
+  "originGitCommitIsDirty": false,
   "invokedBy": "manual",
-  "requestedVersion": "0.9.0",
-  "sdkVersion": "0.9.0"
+  "sdkVersion": "0.9.1"
 }
