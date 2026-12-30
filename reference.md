@@ -428,7 +428,7 @@ client.boxes().updateBox(
 <dl>
 <dd>
 
-**assignedToSharingEntries:** `Optional<List<AssigneeInput>>` — Users assigned to the box. An empty list removes all assignments.
+**assignedTo:** `Optional<List<AssigneeInput>>` — Replaces the list of users in the box's Assigned To column. Identify each user by userKey or email. Send [] to clear all assignees. Omit to assign the creator on create or keep the current assignees on update.
     
 </dd>
 </dl>
@@ -1436,7 +1436,7 @@ client.boxes().createBox(
 <dl>
 <dd>
 
-**assignedToSharingEntries:** `Optional<List<AssigneeInput>>` — Users assigned to the box. An empty list removes all assignments.
+**assignedTo:** `Optional<List<AssigneeInput>>` — Replaces the list of users in the box's Assigned To column. Identify each user by userKey or email. Send [] to clear all assignees. Omit to assign the creator on create or keep the current assignees on update.
     
 </dd>
 </dl>
@@ -1984,6 +1984,115 @@ client.users().getUsersOnTeam(
 </dl>
 </details>
 
+<details><summary><code>client.users.createAgentUser(teamKey, request) -> User</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates an agent on the team with the supplied playbook and returns its user record.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.users().createAgentUser(
+    "teamKey",
+    AgentUserCreateBody
+        .builder()
+        .name("name")
+        .playbook("playbook")
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**teamKey:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `String` — Display name to assign to the new agent user.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**playbook:** `String` — Markdown playbook that controls the new agent user's behavior.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**assignmentMode:** `Optional<String>` — MANUAL: Streak never assigns the agent. AUTOMATIC: Streak assigns the agent to every new box created in a pipeline the agent has access to. Boxes created by CSV or bulk import are excluded. Defaults to MANUAL when omitted.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**status:** `Optional<String>` — Current status of the agent. Only ACTIVE agents run and may be auto-assigned to new boxes. Defaults to ACTIVE when omitted.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**avatarIcon:** `Optional<ColoredIconBody>` — Avatar icon for the new agent user.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**triggers:** `Optional<List<AgentTriggerBody>>` — What makes the agent run. When several triggers match one event, the agent runs once. Defaults to BOX_UPDATED and MENTIONED_IN_COMMENT when omitted, and must include both otherwise.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.users.getUserSettings() -> UserSettings</code></summary>
 <dl>
 <dd>
@@ -2238,6 +2347,225 @@ client.users().updateUserSettings(
 <dd>
 
 **firstTrackedThreadClick:** `Optional<List<NotificationChannel>>` — Notify the first time a tracked email is clicked.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Agents
+<details><summary><code>client.agents.getAgentSessions(agentUserKey) -> AgentSessionList</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the agent's sessions a page at a time. Pass the returned nextCursor or previousCursor as cursor to get the next or previous page with the same direction and trigger kinds. A cursor can't be combined with start, direction, or triggerKinds.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.agents().getAgentSessions(
+    "agentUserKey",
+    GetAgentSessionsRequest
+        .builder()
+        .start(1646870400000L)
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**agentUserKey:** `String` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**direction:** `Optional<GetAgentSessionsRequestDirection>` — older lists newest first. newer lists oldest first.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `Optional<Long>` — Where the first page starts, in epoch milliseconds: sessions that started before it when paging older, at or after it when paging newer. Without it, paging older starts at the newest session and paging newer at the oldest.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**triggerKinds:** `Optional<String>` — Lists sessions with at least one invocation matching any of the supplied trigger kinds. Pass a comma-separated list such as SCHEDULE,WEBHOOK or a JSON array such as ["SCHEDULE","WEBHOOK"].
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `Optional<String>` — Cursor returned by the previous response. Omit or leave empty to start from the beginning.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `Optional<Integer>` — Maximum number of results to return. Defaults to 100. Values above 500 are capped.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.agents.getSession(sessionId) -> AgentSessionDetail</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the session summary, changes, invocation inputs and transcript. Requires read access to the agent and every box referenced by its invocations.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.agents().getSession(
+    "sessionId",
+    GetSessionRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**sessionId:** `String` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.agents.getTeamAgentStats(teamKey) -> AgentStatsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns each agent's assigned box count, session counts for the past seven days and latest session start across all time.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```java
+client.agents().getTeamAgentStats(
+    "teamKey",
+    GetTeamAgentStatsRequest
+        .builder()
+        .build()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**teamKey:** `String` 
     
 </dd>
 </dl>
@@ -3306,7 +3634,7 @@ client.tasks().createTask(
 <dl>
 <dd>
 
-**assignedTo:** `Optional<List<AssigneeInput>>` — Users to assign to this task. Omit to assign the task to the creator.
+**assignedTo:** `Optional<List<AssigneeInput>>` — Users to assign to this task, each identified by userKey or email. Omit to assign the creator. Send [] to create an unassigned task.
     
 </dd>
 </dl>
@@ -3586,7 +3914,7 @@ client.tasks().updateTask(
 <dl>
 <dd>
 
-**assignedTo:** `Optional<List<AssigneeInput>>` — Replacement users assigned to this task. Omit this field to keep existing assignees unchanged.
+**assignedTo:** `Optional<List<AssigneeInput>>` — Replaces all task assignees. Identify each user by userKey or email. Send [] to remove all assignees. Omit to keep current assignees.
     
 </dd>
 </dl>

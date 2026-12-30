@@ -134,7 +134,7 @@ public final class Task {
     }
 
     /**
-     * @return Users assigned to this task. Tasks created without explicit assignees are assigned to the creator by default.
+     * @return Users assigned to this task. Each entry includes userKey and, when available, email. For the parent box's assignees, see Box.assignedTo.
      */
     @JsonProperty("assignedTo")
     public List<UserBrief> getAssignedTo() {
@@ -385,7 +385,7 @@ public final class Task {
         _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
         /**
-         * <p>Users assigned to this task. Tasks created without explicit assignees are assigned to the creator by default.</p>
+         * <p>Users assigned to this task. Each entry includes userKey and, when available, email. For the parent box's assignees, see Box.assignedTo.</p>
          */
         _FinalStage assignedTo(List<UserBrief> assignedTo);
 
@@ -719,7 +719,7 @@ public final class Task {
         }
 
         /**
-         * <p>Users assigned to this task. Tasks created without explicit assignees are assigned to the creator by default.</p>
+         * <p>Users assigned to this task. Each entry includes userKey and, when available, email. For the parent box's assignees, see Box.assignedTo.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -731,7 +731,7 @@ public final class Task {
         }
 
         /**
-         * <p>Users assigned to this task. Tasks created without explicit assignees are assigned to the creator by default.</p>
+         * <p>Users assigned to this task. Each entry includes userKey and, when available, email. For the parent box's assignees, see Box.assignedTo.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -741,7 +741,7 @@ public final class Task {
         }
 
         /**
-         * <p>Users assigned to this task. Tasks created without explicit assignees are assigned to the creator by default.</p>
+         * <p>Users assigned to this task. Each entry includes userKey and, when available, email. For the parent box's assignees, see Box.assignedTo.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "assignedTo", nulls = Nulls.SKIP)

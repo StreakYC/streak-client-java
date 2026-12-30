@@ -14,6 +14,7 @@ import com.streak.api.core.RetryInterceptor;
 import com.streak.api.core.StreakApiException;
 import com.streak.api.core.StreakClientHttpResponse;
 import com.streak.api.core.StreakException;
+import com.streak.api.resources.users.requests.AgentUserCreateBody;
 import com.streak.api.resources.users.requests.GetUserRequest;
 import com.streak.api.resources.users.requests.GetUsersOnTeamRequest;
 import com.streak.api.resources.users.requests.UserSettingsV2Body;
@@ -308,6 +309,74 @@ public class RawUsersClient {
                 return new StreakClientHttpResponse<>(
                         ObjectMappers.JSON_MAPPER.readValue(responseBodyString, UserListResponseWithPaging.class),
                         response);
+            }
+            Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
+            throw new StreakApiException(
+                    "Error with status code " + response.code(), response.code(), errorBody, response);
+        } catch (JsonProcessingException e) {
+            throw new StreakException("Failed to deserialize response: " + e.getMessage(), e);
+        } catch (IOException e) {
+            throw new StreakException("Network error executing HTTP request", e);
+        }
+    }
+
+    /**
+     * Creates an agent on the team with the supplied playbook and returns its user record.
+     */
+    public StreakClientHttpResponse<User> createAgentUser(String teamKey, AgentUserCreateBody request) {
+        return createAgentUser(teamKey, request, null);
+    }
+
+    /**
+     * Creates an agent on the team with the supplied playbook and returns its user record.
+     */
+    public StreakClientHttpResponse<User> createAgentUser(
+            String teamKey, AgentUserCreateBody request, RequestOptions requestOptions) {
+        HttpUrl.Builder httpUrl = HttpUrl.parse(this.clientOptions.environment().getUrl())
+                .newBuilder()
+                .addPathSegments("v2/teams")
+                .addPathSegment(PathSegments.validate(teamKey))
+                .addPathSegments("users");
+        if (requestOptions != null) {
+            requestOptions.getQueryParameters().forEach((_key, _value) -> {
+                httpUrl.addQueryParameter(_key, _value);
+            });
+        }
+        RequestBody body;
+        try {
+            body = RequestBody.create(
+                    ObjectMappers.JSON_MAPPER.writeValueAsBytes(BodyProperties.merge(
+                            request, requestOptions != null ? requestOptions.getBodyProperties() : null)),
+                    MediaTypes.APPLICATION_JSON);
+        } catch (JsonProcessingException e) {
+            throw new StreakException("Failed to serialize request", e);
+        }
+        Request okhttpRequest = new Request.Builder()
+                .url(httpUrl.build())
+                .method("POST", body)
+                .headers(Headers.of(clientOptions.headers(requestOptions)))
+                .addHeader("Content-Type", "application/json")
+                .addHeader("Accept", "application/json")
+                .build();
+        OkHttpClient client = clientOptions.httpClient();
+        if (requestOptions != null && requestOptions.getTimeout().isPresent()) {
+            client = clientOptions.httpClientWithTimeout(requestOptions);
+        }
+        if (requestOptions != null && requestOptions.getMaxRetries().isPresent()) {
+            okhttpRequest = okhttpRequest
+                    .newBuilder()
+                    .tag(
+                            RetryInterceptor.MaxRetriesOverride.class,
+                            new RetryInterceptor.MaxRetriesOverride(
+                                    requestOptions.getMaxRetries().get()))
+                    .build();
+        }
+        try (Response response = client.newCall(okhttpRequest).execute()) {
+            ResponseBody responseBody = response.body();
+            String responseBodyString = responseBody != null ? responseBody.string() : "{}";
+            if (response.isSuccessful()) {
+                return new StreakClientHttpResponse<>(
+                        ObjectMappers.JSON_MAPPER.readValue(responseBodyString, User.class), response);
             }
             Object errorBody = ObjectMappers.parseErrorBody(responseBodyString);
             throw new StreakApiException(

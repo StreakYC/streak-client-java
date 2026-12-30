@@ -5,6 +5,7 @@ package com.streak.api.resources.users;
 
 import com.streak.api.core.ClientOptions;
 import com.streak.api.core.RequestOptions;
+import com.streak.api.resources.users.requests.AgentUserCreateBody;
 import com.streak.api.resources.users.requests.GetUserRequest;
 import com.streak.api.resources.users.requests.GetUsersOnTeamRequest;
 import com.streak.api.resources.users.requests.UserSettingsV2Body;
@@ -127,6 +128,20 @@ public class UsersClient {
     public UserListResponseWithPaging getUsersOnTeam(
             String teamKey, GetUsersOnTeamRequest request, RequestOptions requestOptions) {
         return this.rawClient.getUsersOnTeam(teamKey, request, requestOptions).body();
+    }
+
+    /**
+     * Creates an agent on the team with the supplied playbook and returns its user record.
+     */
+    public User createAgentUser(String teamKey, AgentUserCreateBody request) {
+        return this.rawClient.createAgentUser(teamKey, request).body();
+    }
+
+    /**
+     * Creates an agent on the team with the supplied playbook and returns its user record.
+     */
+    public User createAgentUser(String teamKey, AgentUserCreateBody request, RequestOptions requestOptions) {
+        return this.rawClient.createAgentUser(teamKey, request, requestOptions).body();
     }
 
     /**

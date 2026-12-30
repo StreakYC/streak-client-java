@@ -6,6 +6,7 @@ package com.streak.api.resources.users;
 import com.streak.api.core.ClientOptions;
 import com.streak.api.core.RequestOptions;
 import com.streak.api.core.StreakClientHttpResponse;
+import com.streak.api.resources.users.requests.AgentUserCreateBody;
 import com.streak.api.resources.users.requests.GetUserRequest;
 import com.streak.api.resources.users.requests.GetUsersOnTeamRequest;
 import com.streak.api.resources.users.requests.UserSettingsV2Body;
@@ -228,6 +229,36 @@ public class AsyncUsersClient {
         CompletableFuture<StreakClientHttpResponse<UserListResponseWithPaging>> rawFuture =
                 this.rawClient.getUsersOnTeam(teamKey, request, requestOptions);
         CompletableFuture<UserListResponseWithPaging> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Creates an agent on the team with the supplied playbook and returns its user record.
+     */
+    public CompletableFuture<User> createAgentUser(String teamKey, AgentUserCreateBody request) {
+        CompletableFuture<StreakClientHttpResponse<User>> rawFuture = this.rawClient.createAgentUser(teamKey, request);
+        CompletableFuture<User> future = rawFuture.thenApply(response -> response.body());
+        future.whenComplete((result_, throwable_) -> {
+            if (future.isCancelled()) {
+                rawFuture.cancel(true);
+            }
+        });
+        return future;
+    }
+
+    /**
+     * Creates an agent on the team with the supplied playbook and returns its user record.
+     */
+    public CompletableFuture<User> createAgentUser(
+            String teamKey, AgentUserCreateBody request, RequestOptions requestOptions) {
+        CompletableFuture<StreakClientHttpResponse<User>> rawFuture =
+                this.rawClient.createAgentUser(teamKey, request, requestOptions);
+        CompletableFuture<User> future = rawFuture.thenApply(response -> response.body());
         future.whenComplete((result_, throwable_) -> {
             if (future.isCancelled()) {
                 rawFuture.cancel(true);

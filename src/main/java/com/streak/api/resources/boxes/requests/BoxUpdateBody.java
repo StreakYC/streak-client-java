@@ -36,7 +36,7 @@ public final class BoxUpdateBody {
 
     private final Optional<Map<String, Optional<BoxFieldInput>>> fields;
 
-    private final Optional<List<AssigneeInput>> assignedToSharingEntries;
+    private final Optional<List<AssigneeInput>> assignedTo;
 
     private final Optional<List<String>> linkedBoxKeys;
 
@@ -57,7 +57,7 @@ public final class BoxUpdateBody {
             Optional<String> notes,
             Optional<String> stageKey,
             Optional<Map<String, Optional<BoxFieldInput>>> fields,
-            Optional<List<AssigneeInput>> assignedToSharingEntries,
+            Optional<List<AssigneeInput>> assignedTo,
             Optional<List<String>> linkedBoxKeys,
             Optional<List<String>> followerKeys,
             Optional<List<BoxContactLinkBody>> contacts,
@@ -69,7 +69,7 @@ public final class BoxUpdateBody {
         this.notes = notes;
         this.stageKey = stageKey;
         this.fields = fields;
-        this.assignedToSharingEntries = assignedToSharingEntries;
+        this.assignedTo = assignedTo;
         this.linkedBoxKeys = linkedBoxKeys;
         this.followerKeys = followerKeys;
         this.contacts = contacts;
@@ -121,14 +121,14 @@ public final class BoxUpdateBody {
     }
 
     /**
-     * @return Users assigned to the box. An empty list removes all assignments.
+     * @return Replaces the list of users in the box's Assigned To column. Identify each user by userKey or email. Send [] to clear all assignees. Omit to assign the creator on create or keep the current assignees on update.
      */
     @JsonIgnore
-    public Optional<List<AssigneeInput>> getAssignedToSharingEntries() {
-        if (assignedToSharingEntries == null) {
+    public Optional<List<AssigneeInput>> getAssignedTo() {
+        if (assignedTo == null) {
             return Optional.empty();
         }
-        return assignedToSharingEntries;
+        return assignedTo;
     }
 
     /**
@@ -216,9 +216,9 @@ public final class BoxUpdateBody {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
-    @JsonProperty("assignedToSharingEntries")
-    private Optional<List<AssigneeInput>> _getAssignedToSharingEntries() {
-        return assignedToSharingEntries;
+    @JsonProperty("assignedTo")
+    private Optional<List<AssigneeInput>> _getAssignedTo() {
+        return assignedTo;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -273,7 +273,7 @@ public final class BoxUpdateBody {
                 && notes.equals(other.notes)
                 && stageKey.equals(other.stageKey)
                 && fields.equals(other.fields)
-                && assignedToSharingEntries.equals(other.assignedToSharingEntries)
+                && assignedTo.equals(other.assignedTo)
                 && linkedBoxKeys.equals(other.linkedBoxKeys)
                 && followerKeys.equals(other.followerKeys)
                 && contacts.equals(other.contacts)
@@ -289,7 +289,7 @@ public final class BoxUpdateBody {
                 this.notes,
                 this.stageKey,
                 this.fields,
-                this.assignedToSharingEntries,
+                this.assignedTo,
                 this.linkedBoxKeys,
                 this.followerKeys,
                 this.contacts,
@@ -317,7 +317,7 @@ public final class BoxUpdateBody {
 
         private Optional<Map<String, Optional<BoxFieldInput>>> fields = Optional.empty();
 
-        private Optional<List<AssigneeInput>> assignedToSharingEntries = Optional.empty();
+        private Optional<List<AssigneeInput>> assignedTo = Optional.empty();
 
         private Optional<List<String>> linkedBoxKeys = Optional.empty();
 
@@ -340,7 +340,7 @@ public final class BoxUpdateBody {
             notes(other.getNotes());
             stageKey(other.getStageKey());
             fields(other.getFields());
-            assignedToSharingEntries(other.getAssignedToSharingEntries());
+            assignedTo(other.getAssignedTo());
             linkedBoxKeys(other.getLinkedBoxKeys());
             followerKeys(other.getFollowerKeys());
             contacts(other.getContacts());
@@ -440,26 +440,26 @@ public final class BoxUpdateBody {
         }
 
         /**
-         * <p>Users assigned to the box. An empty list removes all assignments.</p>
+         * <p>Replaces the list of users in the box's Assigned To column. Identify each user by userKey or email. Send [] to clear all assignees. Omit to assign the creator on create or keep the current assignees on update.</p>
          */
-        @JsonSetter(value = "assignedToSharingEntries", nulls = Nulls.SKIP)
-        public Builder assignedToSharingEntries(Optional<List<AssigneeInput>> assignedToSharingEntries) {
-            this.assignedToSharingEntries = assignedToSharingEntries;
+        @JsonSetter(value = "assignedTo", nulls = Nulls.SKIP)
+        public Builder assignedTo(Optional<List<AssigneeInput>> assignedTo) {
+            this.assignedTo = assignedTo;
             return this;
         }
 
-        public Builder assignedToSharingEntries(List<AssigneeInput> assignedToSharingEntries) {
-            this.assignedToSharingEntries = Optional.ofNullable(assignedToSharingEntries);
+        public Builder assignedTo(List<AssigneeInput> assignedTo) {
+            this.assignedTo = Optional.ofNullable(assignedTo);
             return this;
         }
 
-        public Builder assignedToSharingEntries(Nullable<List<AssigneeInput>> assignedToSharingEntries) {
-            if (assignedToSharingEntries.isNull()) {
-                this.assignedToSharingEntries = null;
-            } else if (assignedToSharingEntries.isEmpty()) {
-                this.assignedToSharingEntries = Optional.empty();
+        public Builder assignedTo(Nullable<List<AssigneeInput>> assignedTo) {
+            if (assignedTo.isNull()) {
+                this.assignedTo = null;
+            } else if (assignedTo.isEmpty()) {
+                this.assignedTo = Optional.empty();
             } else {
-                this.assignedToSharingEntries = Optional.of(assignedToSharingEntries.get());
+                this.assignedTo = Optional.of(assignedTo.get());
             }
             return this;
         }
@@ -620,7 +620,7 @@ public final class BoxUpdateBody {
                     notes,
                     stageKey,
                     fields,
-                    assignedToSharingEntries,
+                    assignedTo,
                     linkedBoxKeys,
                     followerKeys,
                     contacts,
@@ -635,7 +635,7 @@ public final class BoxUpdateBody {
             if (key.equalsIgnoreCase("notes")
                     || key.equalsIgnoreCase("stageKey")
                     || key.equalsIgnoreCase("fields")
-                    || key.equalsIgnoreCase("assignedToSharingEntries")
+                    || key.equalsIgnoreCase("assignedTo")
                     || key.equalsIgnoreCase("linkedBoxKeys")
                     || key.equalsIgnoreCase("followerKeys")
                     || key.equalsIgnoreCase("contacts")

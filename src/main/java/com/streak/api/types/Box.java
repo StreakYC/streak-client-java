@@ -75,7 +75,7 @@ public final class Box {
 
     private final Optional<String> summarySnippet;
 
-    private final List<UserBrief> assignedToSharingEntries;
+    private final List<UserBrief> assignedTo;
 
     private final Optional<UserBrief> creatorSharingEntry;
 
@@ -206,7 +206,7 @@ public final class Box {
             Optional<String> name,
             Optional<String> notes,
             Optional<String> summarySnippet,
-            List<UserBrief> assignedToSharingEntries,
+            List<UserBrief> assignedTo,
             Optional<UserBrief> creatorSharingEntry,
             List<UserBrief> followerSharingEntries,
             Optional<String> stageKey,
@@ -283,7 +283,7 @@ public final class Box {
         this.name = name;
         this.notes = notes;
         this.summarySnippet = summarySnippet;
-        this.assignedToSharingEntries = assignedToSharingEntries;
+        this.assignedTo = assignedTo;
         this.creatorSharingEntry = creatorSharingEntry;
         this.followerSharingEntries = followerSharingEntries;
         this.stageKey = stageKey;
@@ -585,11 +585,11 @@ public final class Box {
     }
 
     /**
-     * @return Assigned to sharing entries for this box.
+     * @return Users assigned directly to this box in the Assigned To column. Each entry includes userKey and, when available, email. Assignments on tasks are separate.
      */
-    @JsonProperty("assignedToSharingEntries")
-    public List<UserBrief> getAssignedToSharingEntries() {
-        return assignedToSharingEntries;
+    @JsonProperty("assignedTo")
+    public List<UserBrief> getAssignedTo() {
+        return assignedTo;
     }
 
     /**
@@ -721,7 +721,7 @@ public final class Box {
     }
 
     /**
-     * @return Task assignee key set for this box.
+     * @return User keys for everyone assigned to a task on this box, including completed tasks.
      */
     @JsonIgnore
     public Optional<List<String>> getTaskAssigneeKeySet() {
@@ -754,7 +754,7 @@ public final class Box {
     }
 
     /**
-     * @return Overdue task assignee key set for this box.
+     * @return User keys for everyone assigned to an overdue task on this box.
      */
     @JsonIgnore
     public Optional<List<String>> getOverdueTaskAssigneeKeySet() {
@@ -765,7 +765,7 @@ public final class Box {
     }
 
     /**
-     * @return Incomplete task assignee key set for this box.
+     * @return User keys for everyone assigned to an incomplete task on this box.
      */
     @JsonIgnore
     public Optional<List<String>> getIncompleteTaskAssigneeKeySet() {
@@ -776,7 +776,7 @@ public final class Box {
     }
 
     /**
-     * @return Task assignee sharing entry set for this box.
+     * @return Users assigned to one or more tasks on this box. For the box's own assignees, see assignedTo.
      */
     @JsonProperty("taskAssigneeSharingEntrySet")
     public List<UserBrief> getTaskAssigneeSharingEntrySet() {
@@ -784,7 +784,7 @@ public final class Box {
     }
 
     /**
-     * @return Overdue task assignee sharing entry set for this box.
+     * @return Users assigned to one or more overdue tasks on this box.
      */
     @JsonProperty("overdueTaskAssigneeSharingEntrySet")
     public List<UserBrief> getOverdueTaskAssigneeSharingEntrySet() {
@@ -792,7 +792,7 @@ public final class Box {
     }
 
     /**
-     * @return Incomplete task assignee sharing entry set for this box.
+     * @return Users assigned to one or more incomplete tasks on this box.
      */
     @JsonProperty("incompleteTaskAssigneeSharingEntrySet")
     public List<UserBrief> getIncompleteTaskAssigneeSharingEntrySet() {
@@ -1405,7 +1405,7 @@ public final class Box {
                 && name.equals(other.name)
                 && notes.equals(other.notes)
                 && summarySnippet.equals(other.summarySnippet)
-                && assignedToSharingEntries.equals(other.assignedToSharingEntries)
+                && assignedTo.equals(other.assignedTo)
                 && creatorSharingEntry.equals(other.creatorSharingEntry)
                 && followerSharingEntries.equals(other.followerSharingEntries)
                 && stageKey.equals(other.stageKey)
@@ -1486,7 +1486,7 @@ public final class Box {
                 this.name,
                 this.notes,
                 this.summarySnippet,
-                this.assignedToSharingEntries,
+                this.assignedTo,
                 this.creatorSharingEntry,
                 this.followerSharingEntries,
                 this.stageKey,
@@ -1876,13 +1876,13 @@ public final class Box {
         _FinalStage summarySnippet(Nullable<String> summarySnippet);
 
         /**
-         * <p>Assigned to sharing entries for this box.</p>
+         * <p>Users assigned directly to this box in the Assigned To column. Each entry includes userKey and, when available, email. Assignments on tasks are separate.</p>
          */
-        _FinalStage assignedToSharingEntries(List<UserBrief> assignedToSharingEntries);
+        _FinalStage assignedTo(List<UserBrief> assignedTo);
 
-        _FinalStage addAssignedToSharingEntries(UserBrief assignedToSharingEntries);
+        _FinalStage addAssignedTo(UserBrief assignedTo);
 
-        _FinalStage addAllAssignedToSharingEntries(List<UserBrief> assignedToSharingEntries);
+        _FinalStage addAllAssignedTo(List<UserBrief> assignedTo);
 
         /**
          * <p>Creator sharing entry for this box.</p>
@@ -1975,7 +1975,7 @@ public final class Box {
         _FinalStage addAllEmailAddresses(List<String> emailAddresses);
 
         /**
-         * <p>Task assignee key set for this box.</p>
+         * <p>User keys for everyone assigned to a task on this box, including completed tasks.</p>
          */
         _FinalStage taskAssigneeKeySet(Optional<List<String>> taskAssigneeKeySet);
 
@@ -2002,7 +2002,7 @@ public final class Box {
         _FinalStage earliestOverdueTaskDueDate(Nullable<Long> earliestOverdueTaskDueDate);
 
         /**
-         * <p>Overdue task assignee key set for this box.</p>
+         * <p>User keys for everyone assigned to an overdue task on this box.</p>
          */
         _FinalStage overdueTaskAssigneeKeySet(Optional<List<String>> overdueTaskAssigneeKeySet);
 
@@ -2011,7 +2011,7 @@ public final class Box {
         _FinalStage overdueTaskAssigneeKeySet(Nullable<List<String>> overdueTaskAssigneeKeySet);
 
         /**
-         * <p>Incomplete task assignee key set for this box.</p>
+         * <p>User keys for everyone assigned to an incomplete task on this box.</p>
          */
         _FinalStage incompleteTaskAssigneeKeySet(Optional<List<String>> incompleteTaskAssigneeKeySet);
 
@@ -2020,7 +2020,7 @@ public final class Box {
         _FinalStage incompleteTaskAssigneeKeySet(Nullable<List<String>> incompleteTaskAssigneeKeySet);
 
         /**
-         * <p>Task assignee sharing entry set for this box.</p>
+         * <p>Users assigned to one or more tasks on this box. For the box's own assignees, see assignedTo.</p>
          */
         _FinalStage taskAssigneeSharingEntrySet(List<UserBrief> taskAssigneeSharingEntrySet);
 
@@ -2029,7 +2029,7 @@ public final class Box {
         _FinalStage addAllTaskAssigneeSharingEntrySet(List<UserBrief> taskAssigneeSharingEntrySet);
 
         /**
-         * <p>Overdue task assignee sharing entry set for this box.</p>
+         * <p>Users assigned to one or more overdue tasks on this box.</p>
          */
         _FinalStage overdueTaskAssigneeSharingEntrySet(List<UserBrief> overdueTaskAssigneeSharingEntrySet);
 
@@ -2038,7 +2038,7 @@ public final class Box {
         _FinalStage addAllOverdueTaskAssigneeSharingEntrySet(List<UserBrief> overdueTaskAssigneeSharingEntrySet);
 
         /**
-         * <p>Incomplete task assignee sharing entry set for this box.</p>
+         * <p>Users assigned to one or more incomplete tasks on this box.</p>
          */
         _FinalStage incompleteTaskAssigneeSharingEntrySet(List<UserBrief> incompleteTaskAssigneeSharingEntrySet);
 
@@ -2341,7 +2341,7 @@ public final class Box {
 
         private Optional<UserBrief> creatorSharingEntry = Optional.empty();
 
-        private List<UserBrief> assignedToSharingEntries = new ArrayList<>();
+        private List<UserBrief> assignedTo = new ArrayList<>();
 
         private Optional<String> summarySnippet = Optional.empty();
 
@@ -2409,7 +2409,7 @@ public final class Box {
             name(other.getName());
             notes(other.getNotes());
             summarySnippet(other.getSummarySnippet());
-            assignedToSharingEntries(other.getAssignedToSharingEntries());
+            assignedTo(other.getAssignedTo());
             creatorSharingEntry(other.getCreatorSharingEntry());
             followerSharingEntries(other.getFollowerSharingEntries());
             stageKey(other.getStageKey());
@@ -3327,7 +3327,7 @@ public final class Box {
         }
 
         /**
-         * <p>Incomplete task assignee sharing entry set for this box.</p>
+         * <p>Users assigned to one or more incomplete tasks on this box.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -3340,7 +3340,7 @@ public final class Box {
         }
 
         /**
-         * <p>Incomplete task assignee sharing entry set for this box.</p>
+         * <p>Users assigned to one or more incomplete tasks on this box.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -3350,7 +3350,7 @@ public final class Box {
         }
 
         /**
-         * <p>Incomplete task assignee sharing entry set for this box.</p>
+         * <p>Users assigned to one or more incomplete tasks on this box.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "incompleteTaskAssigneeSharingEntrySet", nulls = Nulls.SKIP)
@@ -3364,7 +3364,7 @@ public final class Box {
         }
 
         /**
-         * <p>Overdue task assignee sharing entry set for this box.</p>
+         * <p>Users assigned to one or more overdue tasks on this box.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -3377,7 +3377,7 @@ public final class Box {
         }
 
         /**
-         * <p>Overdue task assignee sharing entry set for this box.</p>
+         * <p>Users assigned to one or more overdue tasks on this box.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -3387,7 +3387,7 @@ public final class Box {
         }
 
         /**
-         * <p>Overdue task assignee sharing entry set for this box.</p>
+         * <p>Users assigned to one or more overdue tasks on this box.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "overdueTaskAssigneeSharingEntrySet", nulls = Nulls.SKIP)
@@ -3400,7 +3400,7 @@ public final class Box {
         }
 
         /**
-         * <p>Task assignee sharing entry set for this box.</p>
+         * <p>Users assigned to one or more tasks on this box. For the box's own assignees, see assignedTo.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -3412,7 +3412,7 @@ public final class Box {
         }
 
         /**
-         * <p>Task assignee sharing entry set for this box.</p>
+         * <p>Users assigned to one or more tasks on this box. For the box's own assignees, see assignedTo.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -3422,7 +3422,7 @@ public final class Box {
         }
 
         /**
-         * <p>Task assignee sharing entry set for this box.</p>
+         * <p>Users assigned to one or more tasks on this box. For the box's own assignees, see assignedTo.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "taskAssigneeSharingEntrySet", nulls = Nulls.SKIP)
@@ -3435,7 +3435,7 @@ public final class Box {
         }
 
         /**
-         * <p>Incomplete task assignee key set for this box.</p>
+         * <p>User keys for everyone assigned to an incomplete task on this box.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -3451,7 +3451,7 @@ public final class Box {
         }
 
         /**
-         * <p>Incomplete task assignee key set for this box.</p>
+         * <p>User keys for everyone assigned to an incomplete task on this box.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -3461,7 +3461,7 @@ public final class Box {
         }
 
         /**
-         * <p>Incomplete task assignee key set for this box.</p>
+         * <p>User keys for everyone assigned to an incomplete task on this box.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "incompleteTaskAssigneeKeySet", nulls = Nulls.SKIP)
@@ -3471,7 +3471,7 @@ public final class Box {
         }
 
         /**
-         * <p>Overdue task assignee key set for this box.</p>
+         * <p>User keys for everyone assigned to an overdue task on this box.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -3487,7 +3487,7 @@ public final class Box {
         }
 
         /**
-         * <p>Overdue task assignee key set for this box.</p>
+         * <p>User keys for everyone assigned to an overdue task on this box.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -3497,7 +3497,7 @@ public final class Box {
         }
 
         /**
-         * <p>Overdue task assignee key set for this box.</p>
+         * <p>User keys for everyone assigned to an overdue task on this box.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "overdueTaskAssigneeKeySet", nulls = Nulls.SKIP)
@@ -3579,7 +3579,7 @@ public final class Box {
         }
 
         /**
-         * <p>Task assignee key set for this box.</p>
+         * <p>User keys for everyone assigned to a task on this box, including completed tasks.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -3595,7 +3595,7 @@ public final class Box {
         }
 
         /**
-         * <p>Task assignee key set for this box.</p>
+         * <p>User keys for everyone assigned to a task on this box, including completed tasks.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -3605,7 +3605,7 @@ public final class Box {
         }
 
         /**
-         * <p>Task assignee key set for this box.</p>
+         * <p>User keys for everyone assigned to a task on this box, including completed tasks.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "taskAssigneeKeySet", nulls = Nulls.SKIP)
@@ -3973,36 +3973,36 @@ public final class Box {
         }
 
         /**
-         * <p>Assigned to sharing entries for this box.</p>
+         * <p>Users assigned directly to this box in the Assigned To column. Each entry includes userKey and, when available, email. Assignments on tasks are separate.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
-        public _FinalStage addAllAssignedToSharingEntries(List<UserBrief> assignedToSharingEntries) {
-            if (assignedToSharingEntries != null) {
-                this.assignedToSharingEntries.addAll(assignedToSharingEntries);
+        public _FinalStage addAllAssignedTo(List<UserBrief> assignedTo) {
+            if (assignedTo != null) {
+                this.assignedTo.addAll(assignedTo);
             }
             return this;
         }
 
         /**
-         * <p>Assigned to sharing entries for this box.</p>
+         * <p>Users assigned directly to this box in the Assigned To column. Each entry includes userKey and, when available, email. Assignments on tasks are separate.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
-        public _FinalStage addAssignedToSharingEntries(UserBrief assignedToSharingEntries) {
-            this.assignedToSharingEntries.add(assignedToSharingEntries);
+        public _FinalStage addAssignedTo(UserBrief assignedTo) {
+            this.assignedTo.add(assignedTo);
             return this;
         }
 
         /**
-         * <p>Assigned to sharing entries for this box.</p>
+         * <p>Users assigned directly to this box in the Assigned To column. Each entry includes userKey and, when available, email. Assignments on tasks are separate.</p>
          */
         @java.lang.Override
-        @JsonSetter(value = "assignedToSharingEntries", nulls = Nulls.SKIP)
-        public _FinalStage assignedToSharingEntries(List<UserBrief> assignedToSharingEntries) {
-            this.assignedToSharingEntries.clear();
-            if (assignedToSharingEntries != null) {
-                this.assignedToSharingEntries.addAll(assignedToSharingEntries);
+        @JsonSetter(value = "assignedTo", nulls = Nulls.SKIP)
+        public _FinalStage assignedTo(List<UserBrief> assignedTo) {
+            this.assignedTo.clear();
+            if (assignedTo != null) {
+                this.assignedTo.addAll(assignedTo);
             }
             return this;
         }
@@ -4682,7 +4682,7 @@ public final class Box {
                     name,
                     notes,
                     summarySnippet,
-                    assignedToSharingEntries,
+                    assignedTo,
                     creatorSharingEntry,
                     followerSharingEntries,
                     stageKey,
@@ -4763,7 +4763,7 @@ public final class Box {
                     || key.equalsIgnoreCase("name")
                     || key.equalsIgnoreCase("notes")
                     || key.equalsIgnoreCase("summarySnippet")
-                    || key.equalsIgnoreCase("assignedToSharingEntries")
+                    || key.equalsIgnoreCase("assignedTo")
                     || key.equalsIgnoreCase("creatorSharingEntry")
                     || key.equalsIgnoreCase("followerSharingEntries")
                     || key.equalsIgnoreCase("stageKey")

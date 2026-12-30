@@ -26,7 +26,7 @@ public final class AgentRunTimelineEntry {
 
     private final long timelineDate;
 
-    private final AgentRunBrief obj;
+    private final AgentSession obj;
 
     private final List<BoxTimelineEntry> children;
 
@@ -35,7 +35,7 @@ public final class AgentRunTimelineEntry {
     private AgentRunTimelineEntry(
             String key,
             long timelineDate,
-            AgentRunBrief obj,
+            AgentSession obj,
             List<BoxTimelineEntry> children,
             Map<String, Object> additionalProperties) {
         this.key = key;
@@ -62,10 +62,10 @@ public final class AgentRunTimelineEntry {
     }
 
     /**
-     * @return The agent run represented by this entry.
+     * @return The agent session represented by this entry.
      */
     @JsonProperty("obj")
-    public AgentRunBrief getObj() {
+    public AgentSession getObj() {
         return obj;
     }
 
@@ -127,9 +127,9 @@ public final class AgentRunTimelineEntry {
 
     public interface ObjStage {
         /**
-         * <p>The agent run represented by this entry.</p>
+         * <p>The agent session represented by this entry.</p>
          */
-        _FinalStage obj(@NotNull AgentRunBrief obj);
+        _FinalStage obj(@NotNull AgentSession obj);
     }
 
     public interface _FinalStage {
@@ -155,7 +155,7 @@ public final class AgentRunTimelineEntry {
 
         private long timelineDate;
 
-        private AgentRunBrief obj;
+        private AgentSession obj;
 
         private List<BoxTimelineEntry> children = new ArrayList<>();
 
@@ -195,12 +195,12 @@ public final class AgentRunTimelineEntry {
         }
 
         /**
-         * <p>The agent run represented by this entry.</p>
+         * <p>The agent session represented by this entry.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
         @JsonSetter("obj")
-        public _FinalStage obj(@NotNull AgentRunBrief obj) {
+        public _FinalStage obj(@NotNull AgentSession obj) {
             this.obj = Objects.requireNonNull(obj, "obj must not be null");
             return this;
         }

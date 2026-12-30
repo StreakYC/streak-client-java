@@ -94,7 +94,7 @@ public final class TaskUpdateBody {
     }
 
     /**
-     * @return Replacement users assigned to this task. Omit this field to keep existing assignees unchanged.
+     * @return Replaces all task assignees. Identify each user by userKey or email. Send [] to remove all assignees. Omit to keep current assignees.
      */
     @JsonIgnore
     public Optional<List<AssigneeInput>> getAssignedTo() {
@@ -310,7 +310,7 @@ public final class TaskUpdateBody {
         }
 
         /**
-         * <p>Replacement users assigned to this task. Omit this field to keep existing assignees unchanged.</p>
+         * <p>Replaces all task assignees. Identify each user by userKey or email. Send [] to remove all assignees. Omit to keep current assignees.</p>
          */
         @JsonSetter(value = "assignedTo", nulls = Nulls.SKIP)
         public Builder assignedTo(Optional<List<AssigneeInput>> assignedTo) {

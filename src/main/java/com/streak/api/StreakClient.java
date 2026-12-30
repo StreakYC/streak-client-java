@@ -7,6 +7,7 @@ import com.streak.api.core.ClientOptions;
 import com.streak.api.core.RequestOptions;
 import com.streak.api.core.Suppliers;
 import com.streak.api.requests.SearchRequest;
+import com.streak.api.resources.agents.AgentsClient;
 import com.streak.api.resources.apikeys.ApiKeysClient;
 import com.streak.api.resources.boxes.BoxesClient;
 import com.streak.api.resources.comments.CommentsClient;
@@ -33,6 +34,8 @@ public class StreakClient implements AutoCloseable {
 
     protected final Supplier<UsersClient> usersClient;
 
+    protected final Supplier<AgentsClient> agentsClient;
+
     protected final Supplier<CommentsClient> commentsClient;
 
     protected final Supplier<MeetingsClient> meetingsClient;
@@ -57,6 +60,7 @@ public class StreakClient implements AutoCloseable {
         this.apiKeysClient = Suppliers.memoize(() -> new ApiKeysClient(clientOptions));
         this.boxesClient = Suppliers.memoize(() -> new BoxesClient(clientOptions));
         this.usersClient = Suppliers.memoize(() -> new UsersClient(clientOptions));
+        this.agentsClient = Suppliers.memoize(() -> new AgentsClient(clientOptions));
         this.commentsClient = Suppliers.memoize(() -> new CommentsClient(clientOptions));
         this.meetingsClient = Suppliers.memoize(() -> new MeetingsClient(clientOptions));
         this.tasksClient = Suppliers.memoize(() -> new TasksClient(clientOptions));
@@ -113,6 +117,10 @@ public class StreakClient implements AutoCloseable {
 
     public UsersClient users() {
         return this.usersClient.get();
+    }
+
+    public AgentsClient agents() {
+        return this.agentsClient.get();
     }
 
     public CommentsClient comments() {

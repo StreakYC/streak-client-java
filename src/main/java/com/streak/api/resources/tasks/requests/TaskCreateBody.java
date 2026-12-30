@@ -81,7 +81,7 @@ public final class TaskCreateBody {
     }
 
     /**
-     * @return Users to assign to this task. Omit to assign the task to the creator.
+     * @return Users to assign to this task, each identified by userKey or email. Omit to assign the creator. Send [] to create an unassigned task.
      */
     @JsonIgnore
     public Optional<List<AssigneeInput>> getAssignedTo() {
@@ -227,7 +227,7 @@ public final class TaskCreateBody {
         _FinalStage dueDate(Nullable<Long> dueDate);
 
         /**
-         * <p>Users to assign to this task. Omit to assign the task to the creator.</p>
+         * <p>Users to assign to this task, each identified by userKey or email. Omit to assign the creator. Send [] to create an unassigned task.</p>
          */
         _FinalStage assignedTo(Optional<List<AssigneeInput>> assignedTo);
 
@@ -432,7 +432,7 @@ public final class TaskCreateBody {
         }
 
         /**
-         * <p>Users to assign to this task. Omit to assign the task to the creator.</p>
+         * <p>Users to assign to this task, each identified by userKey or email. Omit to assign the creator. Send [] to create an unassigned task.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -448,7 +448,7 @@ public final class TaskCreateBody {
         }
 
         /**
-         * <p>Users to assign to this task. Omit to assign the task to the creator.</p>
+         * <p>Users to assign to this task, each identified by userKey or email. Omit to assign the creator. Send [] to create an unassigned task.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
@@ -458,7 +458,7 @@ public final class TaskCreateBody {
         }
 
         /**
-         * <p>Users to assign to this task. Omit to assign the task to the creator.</p>
+         * <p>Users to assign to this task, each identified by userKey or email. Omit to assign the creator. Send [] to create an unassigned task.</p>
          */
         @java.lang.Override
         @JsonSetter(value = "assignedTo", nulls = Nulls.SKIP)

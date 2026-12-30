@@ -31,7 +31,7 @@ public final class BoxBatchUpdateBody {
 
     private final Optional<Map<String, Optional<BoxFieldInput>>> fields;
 
-    private final Optional<List<AssigneeInput>> assignedToSharingEntries;
+    private final Optional<List<AssigneeInput>> assignedTo;
 
     private final Optional<List<String>> linkedBoxKeys;
 
@@ -53,7 +53,7 @@ public final class BoxBatchUpdateBody {
             Optional<String> notes,
             Optional<String> stageKey,
             Optional<Map<String, Optional<BoxFieldInput>>> fields,
-            Optional<List<AssigneeInput>> assignedToSharingEntries,
+            Optional<List<AssigneeInput>> assignedTo,
             Optional<List<String>> linkedBoxKeys,
             Optional<List<String>> followerKeys,
             Optional<List<BoxContactLinkBody>> contacts,
@@ -65,7 +65,7 @@ public final class BoxBatchUpdateBody {
         this.notes = notes;
         this.stageKey = stageKey;
         this.fields = fields;
-        this.assignedToSharingEntries = assignedToSharingEntries;
+        this.assignedTo = assignedTo;
         this.linkedBoxKeys = linkedBoxKeys;
         this.followerKeys = followerKeys;
         this.contacts = contacts;
@@ -110,14 +110,14 @@ public final class BoxBatchUpdateBody {
     }
 
     /**
-     * @return Users assigned to the box. An empty list removes all assignments.
+     * @return Replaces the list of users in the box's Assigned To column. Identify each user by userKey or email. Send [] to clear all assignees. Omit to assign the creator on create or keep the current assignees on update.
      */
     @JsonIgnore
-    public Optional<List<AssigneeInput>> getAssignedToSharingEntries() {
-        if (assignedToSharingEntries == null) {
+    public Optional<List<AssigneeInput>> getAssignedTo() {
+        if (assignedTo == null) {
             return Optional.empty();
         }
-        return assignedToSharingEntries;
+        return assignedTo;
     }
 
     /**
@@ -213,9 +213,9 @@ public final class BoxBatchUpdateBody {
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
-    @JsonProperty("assignedToSharingEntries")
-    private Optional<List<AssigneeInput>> _getAssignedToSharingEntries() {
-        return assignedToSharingEntries;
+    @JsonProperty("assignedTo")
+    private Optional<List<AssigneeInput>> _getAssignedTo() {
+        return assignedTo;
     }
 
     @JsonInclude(value = JsonInclude.Include.CUSTOM, valueFilter = NullableNonemptyFilter.class)
@@ -269,7 +269,7 @@ public final class BoxBatchUpdateBody {
         return notes.equals(other.notes)
                 && stageKey.equals(other.stageKey)
                 && fields.equals(other.fields)
-                && assignedToSharingEntries.equals(other.assignedToSharingEntries)
+                && assignedTo.equals(other.assignedTo)
                 && linkedBoxKeys.equals(other.linkedBoxKeys)
                 && followerKeys.equals(other.followerKeys)
                 && contacts.equals(other.contacts)
@@ -285,7 +285,7 @@ public final class BoxBatchUpdateBody {
                 this.notes,
                 this.stageKey,
                 this.fields,
-                this.assignedToSharingEntries,
+                this.assignedTo,
                 this.linkedBoxKeys,
                 this.followerKeys,
                 this.contacts,
@@ -348,13 +348,13 @@ public final class BoxBatchUpdateBody {
         _FinalStage fields(Nullable<Map<String, Optional<BoxFieldInput>>> fields);
 
         /**
-         * <p>Users assigned to the box. An empty list removes all assignments.</p>
+         * <p>Replaces the list of users in the box's Assigned To column. Identify each user by userKey or email. Send [] to clear all assignees. Omit to assign the creator on create or keep the current assignees on update.</p>
          */
-        _FinalStage assignedToSharingEntries(Optional<List<AssigneeInput>> assignedToSharingEntries);
+        _FinalStage assignedTo(Optional<List<AssigneeInput>> assignedTo);
 
-        _FinalStage assignedToSharingEntries(List<AssigneeInput> assignedToSharingEntries);
+        _FinalStage assignedTo(List<AssigneeInput> assignedTo);
 
-        _FinalStage assignedToSharingEntries(Nullable<List<AssigneeInput>> assignedToSharingEntries);
+        _FinalStage assignedTo(Nullable<List<AssigneeInput>> assignedTo);
 
         /**
          * <p>Linked boxes. An empty list removes all links.</p>
@@ -427,7 +427,7 @@ public final class BoxBatchUpdateBody {
 
         private Optional<List<String>> linkedBoxKeys = Optional.empty();
 
-        private Optional<List<AssigneeInput>> assignedToSharingEntries = Optional.empty();
+        private Optional<List<AssigneeInput>> assignedTo = Optional.empty();
 
         private Optional<Map<String, Optional<BoxFieldInput>>> fields = Optional.empty();
 
@@ -444,7 +444,7 @@ public final class BoxBatchUpdateBody {
             notes(other.getNotes());
             stageKey(other.getStageKey());
             fields(other.getFields());
-            assignedToSharingEntries(other.getAssignedToSharingEntries());
+            assignedTo(other.getAssignedTo());
             linkedBoxKeys(other.getLinkedBoxKeys());
             followerKeys(other.getFollowerKeys());
             contacts(other.getContacts());
@@ -683,38 +683,38 @@ public final class BoxBatchUpdateBody {
         }
 
         /**
-         * <p>Users assigned to the box. An empty list removes all assignments.</p>
+         * <p>Replaces the list of users in the box's Assigned To column. Identify each user by userKey or email. Send [] to clear all assignees. Omit to assign the creator on create or keep the current assignees on update.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
-        public _FinalStage assignedToSharingEntries(Nullable<List<AssigneeInput>> assignedToSharingEntries) {
-            if (assignedToSharingEntries.isNull()) {
-                this.assignedToSharingEntries = null;
-            } else if (assignedToSharingEntries.isEmpty()) {
-                this.assignedToSharingEntries = Optional.empty();
+        public _FinalStage assignedTo(Nullable<List<AssigneeInput>> assignedTo) {
+            if (assignedTo.isNull()) {
+                this.assignedTo = null;
+            } else if (assignedTo.isEmpty()) {
+                this.assignedTo = Optional.empty();
             } else {
-                this.assignedToSharingEntries = Optional.of(assignedToSharingEntries.get());
+                this.assignedTo = Optional.of(assignedTo.get());
             }
             return this;
         }
 
         /**
-         * <p>Users assigned to the box. An empty list removes all assignments.</p>
+         * <p>Replaces the list of users in the box's Assigned To column. Identify each user by userKey or email. Send [] to clear all assignees. Omit to assign the creator on create or keep the current assignees on update.</p>
          * @return Reference to {@code this} so that method calls can be chained together.
          */
         @java.lang.Override
-        public _FinalStage assignedToSharingEntries(List<AssigneeInput> assignedToSharingEntries) {
-            this.assignedToSharingEntries = Optional.ofNullable(assignedToSharingEntries);
+        public _FinalStage assignedTo(List<AssigneeInput> assignedTo) {
+            this.assignedTo = Optional.ofNullable(assignedTo);
             return this;
         }
 
         /**
-         * <p>Users assigned to the box. An empty list removes all assignments.</p>
+         * <p>Replaces the list of users in the box's Assigned To column. Identify each user by userKey or email. Send [] to clear all assignees. Omit to assign the creator on create or keep the current assignees on update.</p>
          */
         @java.lang.Override
-        @JsonSetter(value = "assignedToSharingEntries", nulls = Nulls.SKIP)
-        public _FinalStage assignedToSharingEntries(Optional<List<AssigneeInput>> assignedToSharingEntries) {
-            this.assignedToSharingEntries = assignedToSharingEntries;
+        @JsonSetter(value = "assignedTo", nulls = Nulls.SKIP)
+        public _FinalStage assignedTo(Optional<List<AssigneeInput>> assignedTo) {
+            this.assignedTo = assignedTo;
             return this;
         }
 
@@ -832,7 +832,7 @@ public final class BoxBatchUpdateBody {
                     notes,
                     stageKey,
                     fields,
-                    assignedToSharingEntries,
+                    assignedTo,
                     linkedBoxKeys,
                     followerKeys,
                     contacts,
@@ -848,7 +848,7 @@ public final class BoxBatchUpdateBody {
             if (key.equalsIgnoreCase("notes")
                     || key.equalsIgnoreCase("stageKey")
                     || key.equalsIgnoreCase("fields")
-                    || key.equalsIgnoreCase("assignedToSharingEntries")
+                    || key.equalsIgnoreCase("assignedTo")
                     || key.equalsIgnoreCase("linkedBoxKeys")
                     || key.equalsIgnoreCase("followerKeys")
                     || key.equalsIgnoreCase("contacts")
